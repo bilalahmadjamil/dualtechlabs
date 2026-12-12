@@ -75,9 +75,11 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="font-grotesque text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.08] mb-6">
+            <h1 className="font-grotesque text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06] mb-6">
               Building proprietary software products and helping businesses{" "}
-              <span className="text-cobalt">build theirs.</span>
+              <span className="font-serif italic font-normal text-cobalt">
+                build theirs.
+              </span>
             </h1>
 
             <p className="text-lg sm:text-xl text-inkMuted leading-relaxed max-w-2xl mb-10">
