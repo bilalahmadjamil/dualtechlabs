@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,38 +10,13 @@ import {
   Users,
 } from "lucide-react";
 import { servicesData } from "@/data/services";
-
-const processSteps = [
-  {
-    step: "01",
-    title: "Discover & Scope",
-    description:
-      "We map business constraints, user workflows, and technical risks before writing production code—delivering a clear architecture brief and fixed milestone plan.",
-  },
-  {
-    step: "02",
-    title: "Architect & Design",
-    description:
-      "Senior engineers and product designers define the data model, API contracts, and WCAG-verified UI system in parallel.",
-  },
-  {
-    step: "03",
-    title: "Build & Verify",
-    description:
-      "Iterative weekly releases with automated tests, CI/CD previews, and direct access to the engineers shipping your product.",
-  },
-  {
-    step: "04",
-    title: "Ship & Scale",
-    description:
-      "Production hardening, Core Web Vitals optimization, observability, and clean documentation so your team owns every line.",
-  },
-];
+import { ProblemToProduct } from "@/components/ProblemToProduct";
 
 const capabilities = [
   {
     tag: "PROPRIETARY LAB",
     title: "Internal Product R&D",
+    image: "/images/studio-architecture.jpeg",
     description:
       "We build and operate our own software products—keeping our engineering standards sharp through real-world production ownership.",
     metrics: ["Zero-bloat architecture", "Edge-first performance"],
@@ -48,6 +24,7 @@ const capabilities = [
   {
     tag: "CLIENT ARCHITECTURE",
     title: "B2B SaaS & Operations Platforms",
+    image: "/images/product-engineering.jpeg",
     description:
       "End-to-end design and engineering for founders and businesses replacing fragmented tools with unified, reliable software.",
     metrics: ["Type-safe full stack", "Role-based access & auditability"],
@@ -55,6 +32,7 @@ const capabilities = [
   {
     tag: "APPLIED AI",
     title: "Deterministic AI Workflows",
+    image: "/images/ai-systems.jpeg",
     description:
       "Document extraction, RAG knowledge systems, and human-in-the-loop automation built with strict evaluation harnesses.",
     metrics: ["Measurable accuracy", "Cost & latency guardrails"],
@@ -242,38 +220,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. PROBLEM-TO-PRODUCT PROCESS */}
+      {/* 4. PROBLEM-TO-PRODUCT INTERACTIVE DEMONSTRATOR */}
       <section className="py-20 sm:py-24 bg-paper border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-14">
+          <div className="max-w-2xl mb-12">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-              How We Work
+              Interactive Architecture
             </span>
             <h2 className="font-grotesque text-3xl sm:text-4xl font-bold text-ink mt-2">
               From ambiguous problem to production software.
             </h2>
+            <p className="text-sm text-inkMuted mt-3 leading-relaxed">
+              Explore how DualTech Labs scopes, architects, and ships both
+              client platforms and proprietary lab products.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {processSteps.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-mono text-xs font-bold text-cobalt bg-cobalt/10 px-2.5 py-1 rounded">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="font-grotesque text-lg font-bold text-ink mt-4 mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-inkMuted leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProblemToProduct />
         </div>
       </section>
 
@@ -302,20 +265,31 @@ export default function HomePage() {
             {capabilities.map((cap) => (
               <div
                 key={cap.title}
-                className="rounded-2xl border border-slate-200 bg-paperAlt/60 p-7 flex flex-col justify-between"
+                className="rounded-2xl border border-slate-200 bg-paperAlt/60 overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-mono text-[11px] font-semibold text-cobalt">
-                    {cap.tag}
-                  </span>
-                  <h3 className="font-grotesque text-xl font-bold text-ink mt-2 mb-3">
-                    {cap.title}
-                  </h3>
-                  <p className="text-sm text-inkMuted leading-relaxed mb-6">
-                    {cap.description}
-                  </p>
+                  <div className="relative h-48 w-full border-b border-slate-200 bg-obsidian">
+                    <Image
+                      src={cap.image}
+                      alt={cap.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                  </div>
+                  <div className="p-7">
+                    <span className="font-mono text-[11px] font-semibold text-cobalt">
+                      {cap.tag}
+                    </span>
+                    <h3 className="font-grotesque text-xl font-bold text-ink mt-2 mb-3">
+                      {cap.title}
+                    </h3>
+                    <p className="text-sm text-inkMuted leading-relaxed">
+                      {cap.description}
+                    </p>
+                  </div>
                 </div>
-                <ul className="space-y-2 pt-4 border-t border-slate-200">
+                <ul className="space-y-2 px-7 pb-7 pt-4 border-t border-slate-200">
                   {cap.metrics.map((m) => (
                     <li
                       key={m}
