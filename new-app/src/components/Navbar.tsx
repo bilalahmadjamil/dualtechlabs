@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
+import { DiscoveryModal } from "./DiscoveryModal";
 
 const navLinks = [
   { href: "/services", label: "Services" },
@@ -17,6 +18,7 @@ const navLinks = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-slate-200/80">
@@ -53,13 +55,14 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-sm font-medium shadow-sm transition-colors"
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
           >
             Start a Project
             <ArrowUpRight className="w-4 h-4" />
-          </Link>
+          </button>
         </div>
 
         <button
@@ -105,6 +108,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+      <DiscoveryModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </header>
   );
 }

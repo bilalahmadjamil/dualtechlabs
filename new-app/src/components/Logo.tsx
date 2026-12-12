@@ -7,6 +7,10 @@ interface LogoProps {
   className?: string;
 }
 
+/**
+ * DualTech Labs Master Logo: Offset Signal Plane (v5.2.2 Unified Master)
+ * Palette: #18181B (Ink), #B83A1E (Signature Accent), #F8F7F4 (Paper)
+ */
 export function Logo({
   variant = "color",
   showWordmark = true,
@@ -14,21 +18,21 @@ export function Logo({
   className = "",
 }: LogoProps) {
   const basePlane =
-    variant === "white" ? "#FFFFFF" : variant === "dark" ? "#0F172A" : "#0F172A";
+    variant === "white" ? "#F8F7F4" : variant === "dark" ? "#18181B" : "#18181B";
   const topPlane =
     variant === "white"
-      ? "#E2E8F0"
+      ? "#E4E2DC"
       : variant === "dark"
-      ? "#334155"
-      : "#1D4ED8";
+      ? "#3F3F46"
+      : "#B83A1E";
   const signalStroke =
     variant === "white"
-      ? "#0F172A"
+      ? "#18181B"
       : variant === "dark"
-      ? "#F8FAFC"
-      : "#38BDF8";
-  const nodeFill = variant === "white" ? "#0F172A" : "#FFFFFF";
-  const textColor = variant === "white" ? "text-white" : "text-ink";
+      ? "#F8F7F4"
+      : "#F8F7F4";
+  const nodeFill = variant === "white" ? "#18181B" : "#F8F7F4";
+  const textColor = variant === "white" ? "text-paper" : "text-ink";
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>

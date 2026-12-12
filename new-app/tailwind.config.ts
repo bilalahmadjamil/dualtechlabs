@@ -9,17 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#0A0D12",
-        slateSurface: "#131822",
-        slateBorder: "#242D3D",
-        cobalt: "#1D4ED8",
-        cobaltHover: "#1E40AF",
-        cobaltLight: "#3B82F6",
-        cyanSignal: "#06B6D4",
-        paper: "#F8FAFC",
-        paperAlt: "#F1F5F9",
-        ink: "#0F172A",
-        inkMuted: "#475569",
+        obsidian: "#141518",
+        slateSurface: "#1C1D22",
+        slateBorder: "#2A2B32",
+        cobalt: "#B83A1E",
+        cobaltHover: "#9A2F17",
+        cobaltLight: "#D94E2E",
+        cyanSignal: "#B83A1E",
+        paper: "#F8F7F4",
+        paperAlt: "#F1EFEA",
+        ink: "#18181B",
+        inkMuted: "#52525B",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
