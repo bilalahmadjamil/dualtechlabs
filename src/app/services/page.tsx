@@ -22,8 +22,8 @@ export default function ServicesPage() {
               Engineering and product capabilities built for production.
             </h1>
             <p className="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
-              Four focused disciplines where architecture, interface design, and
-              business outcomes meet.
+              From initial domain modeling to production infrastructure, each
+              discipline is led by senior engineers and product designers.
             </p>
             <div className="flex overflow-x-auto no-scrollbar gap-2.5 pt-2 max-w-full">
               {servicesData.map((s) => (

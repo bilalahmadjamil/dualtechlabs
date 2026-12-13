@@ -65,17 +65,17 @@ export function InteractiveHero() {
         className="hidden lg:block relative w-full h-[calc(100svh-5rem)] min-h-[620px] max-h-[860px] overflow-hidden select-none"
       >
         {/* BASE LAYER (RIGHT WORLD): DEEP OBSIDIAN #141518 — CLIENT ENGINEERING */}
-        <div className="absolute inset-0 bg-obsidian text-paper">
+        <div className="absolute inset-0 z-0 bg-obsidian text-paper">
           <Image
             src="/images/studio-craft.jpg"
             alt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
             fill
             priority
-            className="object-cover opacity-30"
+            className="object-cover opacity-30 pointer-events-none"
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-l from-obsidian/90 via-obsidian/65 to-obsidian/30"
+            className="absolute inset-0 pointer-events-none bg-gradient-to-l from-obsidian/90 via-obsidian/65 to-obsidian/30"
             aria-hidden="true"
           />
 
@@ -112,18 +112,18 @@ export function InteractiveHero() {
               ? { clipPath: "inset(0 50% 0 0)" }
               : { clipPath }
           }
-          className="absolute inset-0 bg-white text-ink"
+          className="absolute inset-0 z-10 bg-white text-ink"
         >
           <Image
             src="/images/hero-editorial.jpg"
             alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
             fill
             priority
-            className="object-cover -scale-x-100 opacity-45"
+            className="object-cover object-right -scale-x-100 opacity-75 pointer-events-none"
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/20"
+            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-white via-white/95 via-45% to-transparent"
             aria-hidden="true"
           />
 
@@ -183,7 +183,7 @@ export function InteractiveHero() {
             alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
             fill
             priority
-            className="object-cover opacity-20"
+            className="object-cover opacity-20 pointer-events-none"
             sizes="100vw"
           />
           <div className="relative z-10 max-w-xl mx-auto space-y-5">
@@ -213,7 +213,7 @@ export function InteractiveHero() {
             alt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
             fill
             priority
-            className="object-cover opacity-25"
+            className="object-cover opacity-25 pointer-events-none"
             sizes="100vw"
           />
           <div className="relative z-10 max-w-xl mx-auto space-y-5">

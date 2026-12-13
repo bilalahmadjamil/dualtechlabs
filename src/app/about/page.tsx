@@ -86,16 +86,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ELEVATED 2x2 PRINCIPLES (HORIZONTAL SNAP RAIL ON MOBILE) */}
-      <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
+      {/* SWISS-EDITORIAL NUMBERED PRINCIPLES (HORIZONTAL SNAP RAIL ON MOBILE, OPEN GRID ON DESKTOP) */}
+      <section className="py-14 sm:py-20 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 md:gap-6 max-w-full pb-2 md:pb-0">
+          <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-6 md:gap-x-14 md:gap-y-12 max-w-full pb-2 md:pb-0">
             {principles.map((p, idx) => (
               <div
                 key={p.title}
-                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl p-6 sm:p-8 card-elevated space-y-3"
+                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start border md:border-0 md:border-t border-zinc-200 rounded-xl md:rounded-none p-6 md:p-0 md:pt-7 space-y-3 bg-white"
               >
-                <span className="font-serif text-lg text-cobalt block">
+                <span className="font-serif italic text-xl text-cobalt block">
                   0{idx + 1}
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink">

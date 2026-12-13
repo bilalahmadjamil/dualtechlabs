@@ -19,7 +19,7 @@ export const servicesData: ServiceDetail[] = [
     summary:
       "Production-grade web applications, internal platforms, and customer-facing SaaS products architected for maintainability and speed.",
     outcome:
-      "Ship resilient software with clean domain boundaries, automated testing, and zero legacy bloat.",
+      "Resilient software with clear domain boundaries, automated testing, and clean handoff documentation.",
     deliverables: [
       "Technical architecture & domain modeling",
       "Full-stack TypeScript / Next.js / Node.js applications",

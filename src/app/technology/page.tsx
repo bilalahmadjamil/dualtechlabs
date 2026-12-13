@@ -11,26 +11,42 @@ const stackGroups = [
   {
     category: "Frontend and Product UI",
     summary:
-      "Accessible, server-first interfaces built for fast initial paint and long-term maintainability.",
-    items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS", "WCAG 2.1 AA"],
+      "Server-first interfaces engineered for fast initial paint, strict type safety, and accessible keyboard navigation.",
+    specs: [
+      { name: "Next.js (App Router) & React", note: "Hybrid static/dynamic rendering with minimal client bundle." },
+      { name: "TypeScript & Tailwind CSS", note: "End-to-end type safety and consistent design tokens." },
+      { name: "WCAG 2.1 AA Baseline", note: "Verified focus management, contrast, and semantic landmarks." },
+    ],
   },
   {
     category: "Backend and Data",
     summary:
       "Strongly typed APIs and relational storage with clear schema migrations and predictable latency.",
-    items: ["Node.js", "Python / FastAPI", "PostgreSQL", "Redis", "REST & GraphQL"],
+    specs: [
+      { name: "Node.js & Python / FastAPI", note: "Typed REST/RPC services matched to domain workload." },
+      { name: "PostgreSQL & Redis", note: "Relational integrity, row-level isolation, and low-latency caching." },
+      { name: "Schema Migrations", note: "Versioned, reversible database changes across environments." },
+    ],
   },
   {
     category: "AI and Automation",
     summary:
       "Production AI workflows grounded in schema validation, retrieval accuracy, and evaluation suites.",
-    items: ["OpenAI & Gemini APIs", "RAG Pipelines", "Vector Search", "Evaluation Harnesses"],
+    specs: [
+      { name: "OpenAI & Gemini APIs", note: "Structured JSON outputs with strict schema validation." },
+      { name: "RAG & Vector Search", note: "Source-grounded retrieval with verifiable inline citations." },
+      { name: "Evaluation Harnesses", note: "Automated accuracy and latency regression checks before release." },
+    ],
   },
   {
     category: "Cloud and Delivery",
     summary:
       "Reproducible infrastructure, automated browser verification, and clean repository handover.",
-    items: ["AWS", "Vercel", "Docker", "GitHub Actions", "Playwright E2E"],
+    specs: [
+      { name: "AWS, Vercel & Docker", note: "Containerized or edge deployments sized to actual traffic." },
+      { name: "GitHub Actions CI", note: "Automated lint, typecheck, and production build gates." },
+      { name: "Playwright E2E", note: "Browser verification across desktop, tablet, and mobile viewports." },
+    ],
   },
 ];
 
@@ -53,42 +69,43 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      {/* 2x2 BENTO STACK MATRIX (HORIZONTAL SNAP RAIL ON MOBILE) */}
-      <section className="py-12 sm:py-20 bg-paper/40 border-b border-zinc-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-6 max-w-full pb-2 md:pb-0">
-            {stackGroups.map((group, idx) => (
-              <article
-                key={group.category}
-                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col justify-between"
-              >
-                <div className="p-5 sm:p-6 bg-paper/70 border-b border-zinc-200/80">
+      {/* EDITORIAL ARCHITECTURAL SPECIFICATION ROWS (ZERO PILL OVERLOAD) */}
+      <section className="py-12 sm:py-16 bg-white border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-200">
+          {stackGroups.map((group, idx) => (
+            <article
+              key={group.category}
+              className="py-10 sm:py-14 first:pt-2 last:pb-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+            >
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-lg overflow-hidden border border-zinc-200/80 bg-paper/70 p-3">
                   <TechnologyVisual index={idx} />
                 </div>
-                <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
-                      {group.category}
-                    </h2>
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink pt-1">
+                  {group.category}
+                </h2>
+                <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
+                  {group.summary}
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 divide-y divide-zinc-200/80 border-t lg:border-t-0 border-zinc-200/80">
+                {group.specs.map((spec) => (
+                  <div
+                    key={spec.name}
+                    className="py-4 sm:py-5 first:pt-4 lg:first:pt-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
+                  >
+                    <h3 className="text-sm font-semibold text-ink shrink-0 sm:w-52">
+                      {spec.name}
+                    </h3>
                     <p className="text-sm text-inkMuted leading-relaxed">
-                      {group.summary}
+                      {spec.note}
                     </p>
                   </div>
-
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200/80">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-3 py-1.5 rounded-md bg-paper text-xs font-medium text-ink border border-zinc-200/80"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </div>

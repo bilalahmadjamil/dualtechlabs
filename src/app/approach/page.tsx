@@ -47,9 +47,8 @@ export default function ApproachPage() {
               Disciplined engineering, transparent cadence.
             </h1>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
-              Great software is the result of clear architectural decisions made
-              early, tight feedback loops, and zero tolerance for unnecessary
-              complexity.
+              Dependable software comes from sound architectural decisions made
+              early, weekly staging releases, and disciplined scope control.
             </p>
           </div>
           <div className="lg:col-span-6">

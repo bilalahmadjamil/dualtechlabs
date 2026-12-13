@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, CheckCircle2, Send } from "lucide-react";
 
 interface DiscoveryModalProps {
@@ -54,9 +55,9 @@ export function DiscoveryModal({
     }
   }, [isOpen, onClose, restoreFocusTo]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4"
       onClick={(e) => {
@@ -194,6 +195,7 @@ export function DiscoveryModal({
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

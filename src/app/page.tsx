@@ -13,23 +13,23 @@ export default function HomePage() {
       {/* 1. REIMAGINED INTERACTIVE EDITORIAL HERO */}
       <InteractiveHero />
 
-      {/* 2. TWO MANDATES — ELEVATED VISUAL CARDS ON WHITE CANVAS */}
-      <section className="py-12 sm:py-16 border-b border-zinc-200/80 bg-white">
+      {/* 2. TWO MANDATES — FULL-BLEED 50/50 ARCHITECTURAL SPREAD ALIGNED WITH HERO SPLIT */}
+      <section className="border-b border-zinc-200/80 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 md:gap-8 max-w-full pb-2 md:pb-0">
-              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col">
-                <div className="h-44 sm:h-48 w-full border-b border-zinc-200/80 bg-paper">
+            <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 md:gap-0 md:divide-x divide-zinc-200 max-w-full py-10 md:py-0">
+              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pl-0 md:pr-14 space-y-6 bg-white">
+                <div className="h-44 sm:h-48 w-full rounded-lg overflow-hidden border border-zinc-200/80 bg-paper">
                   <MandateVisual variant="owned" />
                 </div>
-                <div className="p-6 sm:p-8 space-y-3 flex-1">
+                <div className="space-y-3">
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink leading-tight">
                     Products we build and own.
                   </h2>
                   <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
                     We develop and operate our own software and AI ventures.
-                    Running products in production keeps our engineering standards
-                    grounded in real operational ownership rather than theory.
+                    Running products in production keeps our engineering
+                    decisions grounded in real operational ownership.
                   </p>
                   <p className="text-xs sm:text-sm text-inkMuted pt-1">
                     Our public product catalog is database-driven and remains
@@ -38,18 +38,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col">
-                <div className="h-44 sm:h-48 w-full border-b border-zinc-200/80 bg-paper">
+              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pr-0 md:pl-14 space-y-6 bg-white">
+                <div className="h-44 sm:h-48 w-full rounded-lg overflow-hidden border border-zinc-200/80 bg-paper">
                   <MandateVisual variant="client" />
                 </div>
-                <div className="p-6 sm:p-8 space-y-3 flex-1">
+                <div className="space-y-3">
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink leading-tight">
                     Systems we engineer for you.
                   </h2>
                   <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
                     We partner with founders and growing businesses to design,
                     architect, and ship custom software, AI workflows, and cloud
-                    platforms built for long-term maintainability.
+                    platforms that your team can operate cleanly.
                   </p>
                   <p className="text-xs sm:text-sm text-inkMuted pt-1">
                     Clients own their commissioned deliverables and agreed

@@ -33,6 +33,23 @@ page.on("response", (res) => {
 await page.goto(BASE_URL, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 
+// 0. Desktop Hero CTA Clickability (Left "Explore services" & Right "Start a conversation")
+await page.getByRole("link", { name: "Explore services" }).first().click();
+await page.waitForURL("**/services");
+const leftHeroNavOk = page.url().endsWith("/services");
+await page.goto(BASE_URL, { waitUntil: "networkidle" });
+await page.getByRole("link", { name: "Start a conversation" }).first().click();
+await page.waitForURL("**/contact");
+const rightHeroNavOk = page.url().endsWith("/contact");
+await page.goto(BASE_URL, { waitUntil: "networkidle" });
+await page.evaluate(() => document.fonts.ready);
+record(
+  "E2E-00",
+  "Desktop Hero Dual-Layer CTA Clickability (Explore services & Start a conversation)",
+  leftHeroNavOk && rightHeroNavOk ? "PASSED" : "FAILED",
+  `leftHeroNav=${leftHeroNavOk}, rightHeroNav=${rightHeroNavOk}`
+);
+
 // 1. Approved Palette check (#FFFFFF canvas, #18181B ink, #B83A1E accent)
 const palette = await page.evaluate(() => {
   const bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -42,13 +59,12 @@ const palette = await page.evaluate(() => {
   const ctaBg = cta ? getComputedStyle(cta).backgroundColor : "";
   return { bodyBg, h1Color, ctaBg };
 });
-
 const paletteOk =
   palette.bodyBg === "rgb(255, 255, 255)" &&
   palette.h1Color === "rgb(24, 24, 27)" &&
   palette.ctaBg === "rgb(184, 58, 30)";
 record(
-  "V522-01",
+  "E2E-01",
   "Approved Palette (#FFFFFF, #18181B, #B83A1E)",
   paletteOk ? "PASSED" : "FAILED",
   JSON.stringify(palette)
@@ -66,13 +82,29 @@ const fontsOk =
   fonts.h1Font.toLowerCase().includes("newsreader") &&
   fonts.bodyFont.toLowerCase().includes("inter");
 record(
-  "V522-02",
-  "Real Typefaces Loaded (Newsreader & Inter)",
+  "E2E-02",
+  "Self-Hosted Typefaces Loaded (Newsreader & Inter)",
   fontsOk ? "PASSED" : "FAILED",
   JSON.stringify(fonts)
 );
 
-// 3. Modal accessibility: open, screenshot, background inert, Escape close, focus restore
+// 3. ProblemToProduct interactive journey (tabs, stages, AI layer toggle)
+await page.getByRole("tab", { name: "Own products" }).click();
+const ownTabVisible = await page.getByText("Venture Thesis and Economic Model").isVisible();
+await page.getByRole("button", { name: "Iterate" }).click();
+const stageUpdated = await page.getByText("Verified Partner Releases").isVisible();
+await page.getByRole("button", { name: "Conceptual AI layer" }).click();
+const aiNoteVisible = await page.getByText("automated prompt and model evaluation").isVisible();
+await page.getByRole("tab", { name: "Client projects" }).click();
+await page.getByRole("button", { name: "Conceptual AI layer: On" }).click();
+record(
+  "E2E-03",
+  "ProblemToProduct Interactive Cadence (Tabs, Stages & AI Layer)",
+  ownTabVisible && stageUpdated && aiNoteVisible ? "PASSED" : "FAILED",
+  `ownTab=${ownTabVisible}, stageUpdated=${stageUpdated}, aiNote=${aiNoteVisible}`
+);
+
+// 4. DiscoveryModal accessibility + form preview submission + Escape + focus restore
 const trigger = page.getByRole("button", { name: "Start a Project" });
 await trigger.focus();
 await trigger.click();
@@ -83,10 +115,14 @@ await page.screenshot({
   path: path.join(SCREENSHOT_DIR, "modal-open-desktop.png"),
   fullPage: false,
 });
-const modalVisible = await dialog.isVisible();
 const shellInertWhileOpen = await page.evaluate(() =>
   document.getElementById("page-shell")?.hasAttribute("inert")
 );
+await page.locator("#modal-name").fill("Jordan Lee");
+await page.locator("#modal-email").fill("jordan@example.com");
+await page.locator("#modal-brief").fill("Need a B2B workflow platform.");
+await dialog.getByRole("button", { name: "Preview submission" }).click();
+const modalPreviewRecorded = await dialog.getByText("Local preview recorded").isVisible();
 await page.keyboard.press("Escape");
 await dialog.waitFor({ state: "hidden", timeout: 5000 });
 const shellInertAfterClose = await page.evaluate(() =>
@@ -96,15 +132,15 @@ const focusRestored = await page.evaluate(
   () => document.activeElement?.textContent?.trim() === "Start a Project"
 );
 record(
-  "V522-03",
-  "Modal Accessibility, Inert Cleanup, Escape Close & Focus Restoration",
-  modalVisible && shellInertWhileOpen && !shellInertAfterClose && focusRestored
+  "E2E-04",
+  "DiscoveryModal Form Preview, Inert Isolation, Escape & Focus Restoration",
+  shellInertWhileOpen && modalPreviewRecorded && !shellInertAfterClose && focusRestored
     ? "PASSED"
     : "FAILED",
-  `modalVisible=${modalVisible}, inertOpen=${shellInertWhileOpen}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
+  `inertOpen=${shellInertWhileOpen}, previewRecorded=${modalPreviewRecorded}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
 );
 
-// 4. All 5 Responsive Viewports + Full-Page Audits (375, 768, 1024, 1280, 1440)
+// 5. All 5 Responsive Viewports + Full-Page Audits on Home
 const viewports = [
   { name: "375-mobile", width: 375, height: 812, fullAlias: "audit-full-home-mobile.png" },
   { name: "768-tablet", width: 768, height: 1024, fullAlias: "audit-full-home-tablet.png" },
@@ -129,18 +165,38 @@ for (const vp of viewports) {
     });
   }
   record(
-    `V522-04-${vp.width}`,
-    `Responsive Layout (${vp.width}x${vp.height})`,
+    `E2E-05-${vp.width}`,
+    `Home Responsive Layout (${vp.width}x${vp.height})`,
     !overflow ? "PASSED" : "FAILED",
     overflow ? "Horizontal overflow detected" : "No horizontal overflow"
   );
 }
 
-// 5. All Inner Routes Navigation, Full-Page Screenshots & Overflow Check at Desktop (1280), Tablet (768), Mobile (375)
+// 6. MobileNavDrawer open, Escape close & focus restore at 375x812
+await page.setViewportSize({ width: 375, height: 812 });
+const openMenuBtn = page.getByRole("button", { name: "Open menu" });
+await openMenuBtn.click();
+const drawerVisible = await page.locator("#mobile-nav-drawer").isVisible();
+await page.keyboard.press("Escape");
+const drawerHidden = !(await page.locator("#mobile-nav-drawer").isVisible());
+const mobileFocusRestored = await page.evaluate(
+  () => document.activeElement?.getAttribute("aria-label") === "Open menu"
+);
+record(
+  "E2E-06",
+  "MobileNavDrawer Open, Escape Close & Focus Restoration (375px)",
+  drawerVisible && drawerHidden && mobileFocusRestored ? "PASSED" : "FAILED",
+  `drawerVisible=${drawerVisible}, drawerHidden=${drawerHidden}, focusRestored=${mobileFocusRestored}`
+);
+
+// 7. Complete Route Coverage (All 9 Inner Routes + 4 Service Detail Pages) across 1280px, 768px & 375px
 const routes = [
   "/about",
   "/services",
   "/services/custom-software-engineering",
+  "/services/ai-systems-automation",
+  "/services/product-design-ux",
+  "/services/cloud-platform-architecture",
   "/approach",
   "/projects",
   "/technology",
@@ -176,17 +232,34 @@ for (const r of routes) {
   if (mobileOverflow) routeFailures.push(`${r}(375)`);
 }
 record(
-  "V522-05-routes",
-  "All Inner Routes Render Cleanly Without Overflow (Desktop, Tablet, Mobile)",
+  "E2E-07-routes",
+  "All 10 Inner Routes Render Cleanly Without Overflow (Desktop, Tablet, Mobile)",
   routeFailures.length === 0 ? "PASSED" : "FAILED",
   routeFailures.length === 0
-    ? `Verified ${routes.length} routes at 1280px, 768px & 375px`
+    ? `Verified ${routes.length} inner routes at 1280px, 768px & 375px`
     : `Overflow on: ${routeFailures.join(", ")}`
 );
 
-// 6. Console & network errors
+// 8. Contact Page Form Preview & Reset Journey
+await page.setViewportSize({ width: 1280, height: 800 });
+await page.goto(`${BASE_URL}/contact`, { waitUntil: "networkidle" });
+await page.locator("#name").fill("Alex Morgan");
+await page.locator("#email").fill("alex@company.com");
+await page.locator("#message").fill("Scoping a customer portal.");
+await page.getByRole("button", { name: "Preview project brief" }).click();
+const contactRecorded = await page.getByText("Local preview recorded").isVisible();
+await page.getByRole("button", { name: "Reset preview" }).click();
+const contactReset = await page.locator("#name").isVisible();
 record(
-  "V522-06",
+  "E2E-08",
+  "Contact Form Local Preview & Reset Journey",
+  contactRecorded && contactReset ? "PASSED" : "FAILED",
+  `contactRecorded=${contactRecorded}, contactReset=${contactReset}`
+);
+
+// 9. Console & network errors
+record(
+  "E2E-09",
   "Zero Console Errors & Network Failures",
   consoleErrors.length === 0 && networkFailures.length === 0
     ? "PASSED"
