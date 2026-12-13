@@ -2,448 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Brand tokens ────────────────────────────────────────────────────────── */
 :root {
-  --background: #050714;
-  --foreground: #F8FAFC;
-  --dtl-purple: #7C3AED;
-  --dtl-cyan:   #06B6D4;
-  --dtl-gradient: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%);
-
-  /* Light section tokens */
-  --dtl-light:     #F8FAFC;
-  --dtl-off-white: #F1F5F9;
-  --dtl-slate-900: #0F172A;
-  --dtl-slate-700: #334155;
-  --dtl-slate-600: #475569;
-  --dtl-slate-200: #E2E8F0;
+  --bg-canvas: #F8F7F4;
+  --ink-primary: #18181B;
+  --accent-terracotta: #B83A1E;
+  --surface-obsidian: #141518;
+  --border-hairline: rgba(24, 24, 27, 0.12);
+  --border-control: #52525B;
 }
 
-[data-theme="dark"] {
-  --background: #050714;
-  --foreground: #F8FAFC;
+@layer utilities {
+  .architectural-grid {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+  }
+  .architectural-grid-dark {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(248, 247, 244, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 247, 244, 0.045) 1px, transparent 1px);
+  }
 }
 
-/* ─── Scroll ──────────────────────────────────────────────────────────────── */
-/* NOTE: scroll-behavior:smooth removed — Lenis handles smooth scroll.
-   Having both causes double-smoothing and makes scroll feel sluggish.       */
-/* nav = 5rem mobile / 5.5rem desktop — exact match, no extra */
 html {
-  scroll-padding-top: 5rem;
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
 }
-@media (min-width: 768px) {
-  html { scroll-padding-top: 5.5rem; }
+
+:focus-visible {
+  outline: 2px solid #B83A1E;
+  outline-offset: 2px;
 }
-/* Belt-and-suspenders: scroll-margin-top on every named section */
-#how-it-works,
-#tech-stack,
-#why-us,
-#services {
-  scroll-margin-top: 5rem;
-}
-@media (min-width: 768px) {
-  #how-it-works,
-  #tech-stack,
-  #why-us,
-  #services {
-    scroll-margin-top: 5.5rem;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-
-/* ─── Base ────────────────────────────────────────────────────────────────── */
-body {
-  color: var(--foreground);
-  background: var(--background);
-  overflow-x: hidden;
-  overscroll-behavior: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: rgba(124, 58, 237, 0.25);
-  color: #0F172A;
-}
-
-/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7C3AED, #06B6D4);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover { background: #A855F7; }
-
-/* ─── Layout ──────────────────────────────────────────────────────────────── */
-@layer components {
-
-  .dtl-section {
-    @apply relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8;
-  }
-
-  /* keep old alias so shared components don't break */
-  .portal-section {
-    @apply relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8;
-  }
-
-  /* ── Kicker labels — works on dark AND light backgrounds ── */
-  .dtl-kicker {
-    @apply mb-5 flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-dtl-purple;
-  }
-  .dtl-kicker-line {
-    @apply h-px w-6 shrink-0 rounded-full;
-    background: #7C3AED;
-  }
-
-  /* keep portal aliases */
-  .portal-kicker      { @apply dtl-kicker; }
-  .portal-kicker-line { @apply dtl-kicker-line; }
-
-  /* ── Headlines — dark sections ── */
-  .dtl-headline {
-    @apply font-display font-bold tracking-tight text-white;
-  }
-  /* ── Headlines — light sections ── */
-  .dtl-headline-l {
-    @apply font-display font-bold tracking-tight;
-    color: var(--dtl-slate-900);
-  }
-  .portal-headline { @apply dtl-headline; }
-
-  .dtl-gradient-text {
-    @apply bg-dtl-gradient bg-clip-text text-transparent;
-  }
-
-  /* ── Body text — dark sections ── */
-  .dtl-body {
-    @apply text-base font-normal leading-[1.7] text-slate-400 md:text-lg;
-  }
-  .dtl-body-sm {
-    @apply text-sm font-normal leading-relaxed text-slate-500;
-  }
-  /* ── Body text — light sections ── */
-  .dtl-body-l {
-    @apply text-base font-normal leading-[1.7] md:text-lg;
-    color: var(--dtl-slate-600);
-  }
-  .dtl-body-sm-l {
-    @apply text-sm font-normal leading-relaxed;
-    color: var(--dtl-slate-600);
-  }
-  .portal-body      { @apply dtl-body; }
-  .portal-body-muted{ @apply dtl-body-sm; }
-
-  /* ── Cards — dark sections ── */
-  .dtl-card {
-    @apply rounded-2xl border border-white/[0.07] bg-gradient-to-br from-white/[0.05] to-transparent
-           transition-[border-color,box-shadow,background-color] duration-300 ease-out;
-    box-shadow: 0 2px 20px -6px rgba(0,0,0,0.4);
-  }
-  .dtl-card:hover {
-    border-color: rgba(124,58,237,0.25);
-    box-shadow: 0 8px 32px -8px rgba(124,58,237,0.2);
-  }
-
-  /* ── Cards — light sections ── */
-  .dtl-card-l {
-    @apply rounded-2xl border bg-white
-           transition-[border-color,box-shadow] duration-300 ease-out;
-    border-color: var(--dtl-slate-200);
-    box-shadow: 0 2px 16px -4px rgba(0,0,0,0.07);
-  }
-  .dtl-card-l:hover {
-    border-color: rgba(124,58,237,0.3);
-    box-shadow: 0 8px 32px -8px rgba(124,58,237,0.12);
-  }
-
-  /* keep old card classes */
-  .portal-card        { @apply dtl-card; }
-  .portal-card:hover  { border-color: rgba(124,58,237,0.25); }
-  .solutions-card     { @apply dtl-card; }
-  .solutions-card:hover { border-color: rgba(124,58,237,0.25); }
-
-  /* ── CTAs — primary (works on dark + brand sections) ── */
-  .dtl-cta-primary {
-    @apply inline-flex items-center justify-center rounded-full
-           bg-dtl-gradient px-7 py-3.5
-           font-sans text-sm font-semibold tracking-wide text-white
-           shadow-cta transition-[filter,transform] duration-200 ease-out
-           hover:brightness-110 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-dtl-purple/80 focus-visible:ring-offset-2
-           focus-visible:ring-offset-dtl-void
-           sm:px-9 sm:py-4;
-  }
-  /* ── CTA primary inverted — white bg for use on brand/gradient sections ── */
-  .dtl-cta-primary-inv {
-    @apply inline-flex items-center justify-center rounded-full
-           bg-white px-7 py-3.5
-           font-sans text-sm font-semibold tracking-wide
-           transition-[filter,transform] duration-200 ease-out
-           hover:brightness-95 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-white/80 focus-visible:ring-offset-2
-           sm:px-9 sm:py-4;
-    color: #4C1D95;
-  }
-  .dtl-cta-secondary {
-    @apply inline-flex items-center justify-center rounded-full
-           border border-white/[0.12] bg-white/[0.04] px-7 py-3.5
-           font-sans text-sm font-semibold tracking-wide text-slate-200
-           transition-[border-color,background-color,transform] duration-200 ease-out
-           hover:border-dtl-purple/40 hover:bg-white/[0.07] active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-dtl-purple/60 focus-visible:ring-offset-2
-           focus-visible:ring-offset-dtl-void
-           sm:px-9 sm:py-4;
-  }
-  /* ── CTA secondary inverted — white outline for brand/gradient sections ── */
-  .dtl-cta-secondary-inv {
-    @apply inline-flex items-center justify-center rounded-full
-           border border-white/40 bg-white/10 px-7 py-3.5
-           font-sans text-sm font-semibold tracking-wide text-white
-           transition-[border-color,background-color,transform] duration-200 ease-out
-           hover:border-white/70 hover:bg-white/20 active:scale-[0.98]
-           focus-visible:outline-none focus-visible:ring-2
-           focus-visible:ring-white/60 focus-visible:ring-offset-2
-           sm:px-9 sm:py-4;
-  }
-
-  /* keep old CTA classes */
-  .portal-cta-primary   { @apply dtl-cta-primary; }
-  .portal-cta-secondary { @apply dtl-cta-secondary; }
-
-  /* ── Skip link ── */
-  .skip-link {
-    @apply fixed left-4 top-24 z-[100] -translate-y-[220%] rounded-lg
-           bg-dtl-purple px-4 py-2.5 text-sm font-semibold text-white
-           shadow-lg opacity-0 transition-[transform,opacity] duration-200
-           focus:translate-y-0 focus:opacity-100 focus:outline-none
-           focus:ring-2 focus:ring-white/60
-           focus-visible:translate-y-0 focus-visible:opacity-100;
-  }
-}
-
-/* ─── Section backgrounds ─────────────────────────────────────────────────── */
-.dtl-bg-void    { background: #050714; }
-.dtl-bg-raise   { background: #080c1e; }
-.dtl-bg-surface { background: linear-gradient(to bottom, #050714, #07091c 50%, #050714); }
-
-/* Light section backgrounds */
-.dtl-bg-light   { background: #F8FAFC; }
-.dtl-bg-subtle  { background: #F1F5F9; }
-
-/* Brand gradient — for CTA / accent sections */
-.dtl-bg-brand {
-  background: linear-gradient(135deg, #3B0764 0%, #6D28D9 30%, #7C3AED 55%, #0891B2 100%);
-}
-
-/* ─── Section dividers ────────────────────────────────────────────────────── */
-.dtl-border-dark  { border-top: 1px solid rgba(255,255,255,0.06); }
-.dtl-border-light { border-top: 1px solid #E2E8F0; }
-
-/* ─── Glass utilities ─────────────────────────────────────────────────────── */
-/* No backdrop-filter on scroll-painted elements — causes 15-30% FPS drop     */
-.glass {
-  background: rgba(10, 15, 30, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* Only use backdrop-blur on the sticky nav — 1 element, acceptable cost */
-.glass-nav,
-#dtl-nav.is-scrolled {
-  background: rgba(5, 7, 20, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* Light section glass — for cards on light bg */
-.glass-light {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(226,232,240,0.8);
-  box-shadow: 0 4px 24px -6px rgba(0,0,0,0.08);
-}
-
-/* ─── Gradient border via pseudo ─────────────────────────────────────────── */
-.dtl-gradient-border {
-  position: relative;
-}
-.dtl-gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(124,58,237,0.5), rgba(6,182,212,0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.dtl-gradient-border:hover::before { opacity: 1; }
-
-/* ─── Marquee fade mask ───────────────────────────────────────────────────── */
-.dtl-marquee-wrapper {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  overflow: hidden;
-}
-
-/* Promote marquee rows to own layer — prevents repaint during scroll */
-.animate-marquee-left,
-.animate-marquee-right {
-  will-change: transform;
-}
-
-/* ─── Glow utilities ──────────────────────────────────────────────────────── */
-.text-glow-purple {
-  text-shadow: 0 0 32px rgba(124,58,237,0.5);
-}
-.text-glow-cyan {
-  text-shadow: 0 0 24px rgba(6,182,212,0.45);
-}
-
-/* ─── Scroll indicator dot ────────────────────────────────────────────────── */
-@keyframes scrollDot {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translateY(200%);  opacity: 0; }
-}
-
-/* ─── CSS Scroll-driven section reveal (compositor thread, no JS) ─────────
-   Chrome 115+, Edge 115+, Safari 18+. Others get instant display.
-   ─────────────────────────────────────────────────────────────────────── */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .dtl-scroll-reveal {
-      animation: dtlReveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
-
-@keyframes dtlReveal {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ─── Step connector line ─────────────────────────────────────────────────── */
-.dtl-step-line {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.dtl-step-line.is-visible {
-  stroke-dashoffset: 0;
-}
-
-/* ─── 3D card tilt — promote GPU layer only on hover ─────────────────────── */
-.dtl-card:hover,
-.dtl-card-l:hover {
-  will-change: transform;
-}
-.dtl-card:not(:hover),
-.dtl-card-l:not(:hover) {
-  will-change: auto;
-}
-
-/* ─── Utility: hide scrollbar but keep scrollability ─────────────────────── */
-.scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* ─── TechStack marquee ───────────────────────────────────────────────────── */
-@keyframes dtlMarqueeLeft {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes dtlMarqueeRight {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-
-/* ─── Services scroll-story ───────────────────────────────────────────────── */
-.services-scroll-section {
-  /* svh = small viewport height — always excludes browser chrome on mobile   */
-  height: calc(100vh * 14);        /* fallback for very old browsers          */
-  height: calc(100svh * 14);
-  background: #050714;
-}
-.services-sticky-inner {
-  height: 100vh;                   /* fallback */
-  height: 100svh;
-}
-/* Card wrapper: responsive size, never overflows viewport */
-.services-card-wrapper {
-  width: min(92vw, 920px);
-  height: clamp(440px, 76svh, 560px);
-}
-/* On very small phones (< 380px) shrink further */
-@media (max-width: 380px) {
-  .services-card-wrapper {
-    height: clamp(420px, 82svh, 480px);
-  }
-}
-/* Service card description: clamp on mobile only so CTA stays visible */
-.svc-desc {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  .svc-desc {
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
-  }
-}
-
-/* Card inner zones: mobile = stacked portrait, desktop = side-by-side */
-.svc-illus-zone {
-  height: 40%;          /* mobile: top 40% of card */
-}
-@media (min-width: 768px) {
-  .svc-illus-zone {
-    height: 100%;        /* desktop: full-height left panel */
-  }
-}
-.svc-text-zone {
-  top: 30%;             /* mobile: starts at 30% — extra room for all content */
-}
-@media (min-width: 768px) {
-  .svc-text-zone {
-    top: 0;              /* desktop: full-height right panel */
-  }
-}
-
-/* Arrow buttons: reveal on card-area hover (desktop only) */
-@media (min-width: 768px) {
-  .services-arrow {
-    opacity: 0;
-    transition: opacity 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .services-card-wrapper:hover .services-arrow {
-    opacity: 1;
-  }
-  .services-arrow:disabled {
-    opacity: 0 !important;
-  }
-}
-
