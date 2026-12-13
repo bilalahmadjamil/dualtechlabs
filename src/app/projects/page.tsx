@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Layers } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Capabilities & Projects",
+  title: "Capabilities & Blueprints",
   description:
     "Proprietary lab initiatives and architectural blueprints engineered by DualTech Labs.",
 };
@@ -12,9 +12,9 @@ const blueprints = [
   {
     category: "PROPRIETARY LAB",
     title: "Internal Product R&D",
-    status: "Active Development",
+    status: "CMS-Gated Release",
     description:
-      "DualTech Labs actively designs and ships its own software products. Building our own products keeps our engineering, UX, and infrastructure standards grounded in real production ownership.",
+      "DualTech Labs actively designs and ships its own software products. Public product listings remain hidden until each venture reaches its published release milestone.",
     highlights: [
       "Edge-first Next.js & TypeScript architecture",
       "Automated CI/CD & observability pipelines",
@@ -22,11 +22,11 @@ const blueprints = [
     ],
   },
   {
-    category: "ARCHITECTURAL BLUEPRINT",
+    category: "CLIENT BLUEPRINT",
     title: "Multi-Tenant B2B SaaS Foundation",
-    status: "Client-Ready Pattern",
+    status: "Illustrative Pattern",
     description:
-      "A production-ready blueprint for B2B platforms requiring strict tenant isolation, role-based access control, audit logs, and predictable billing integration.",
+      "A production-ready architectural pattern for B2B platforms requiring strict tenant isolation, role-based access control, audit logs, and predictable billing.",
     highlights: [
       "Row-level data isolation & RBAC",
       "Type-safe API contracts",
@@ -34,9 +34,9 @@ const blueprints = [
     ],
   },
   {
-    category: "ARCHITECTURAL BLUEPRINT",
+    category: "CLIENT BLUEPRINT",
     title: "Deterministic AI Document Pipeline",
-    status: "Client-Ready Pattern",
+    status: "Illustrative Pattern",
     description:
       "Structured extraction and RAG knowledge workflows engineered with evaluation suites, citation grounding, and human-in-the-loop review.",
     highlights: [
@@ -49,70 +49,64 @@ const blueprints = [
 
 export default function ProjectsPage() {
   return (
-    <div className="bg-paper">
-      <section className="architectural-grid border-b border-slate-200 py-20 sm:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-            Capabilities &amp; Initiatives
+    <div className="bg-paper text-ink">
+      <section className="architectural-grid border-b border-zinc-900/10 py-20 sm:py-28">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+            Capabilities &amp; Blueprints
           </span>
-          <h1 className="font-grotesque text-4xl sm:text-5xl font-bold text-ink mt-3 mb-6 leading-tight">
-            Architectural blueprints &amp; lab initiatives.
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink mt-4 mb-6 leading-[1.08]">
+            Architectural blueprints &amp; lab focus.
           </h1>
-          <p className="text-lg text-inkMuted leading-relaxed">
-            Below are the core system architectures and proprietary lab
-            initiatives we build around. Verified client case studies will be
-            published here as engagements conclude and permissions are granted.
+          <p className="text-lg text-inkMuted leading-relaxed max-w-3xl">
+            We do not fabricate case studies or invent client logos. Below are
+            the core system architectures we build around; verified client work
+            and published ventures appear only when formally released.
           </p>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <section className="bg-white border-b border-zinc-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
           {blueprints.map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-200 bg-paper p-7 flex flex-col justify-between"
+              className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-[11px] font-semibold text-cobalt">
-                    {item.category}
-                  </span>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-inkMuted">
-                    {item.status}
-                  </span>
-                </div>
-                <h2 className="font-grotesque text-xl font-bold text-ink mb-3">
+              <div className="lg:col-span-3 space-y-2">
+                <span className="font-mono text-xs font-semibold text-cobalt block">
+                  {item.category}
+                </span>
+                <span className="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded bg-paperAlt border border-zinc-900/10 text-inkMuted">
+                  {item.status}
+                </span>
+              </div>
+              <div className="lg:col-span-5 space-y-3">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
                   {item.title}
                 </h2>
-                <p className="text-sm text-inkMuted leading-relaxed mb-6">
+                <p className="text-sm text-inkMuted leading-relaxed">
                   {item.description}
                 </p>
               </div>
-              <ul className="space-y-2 pt-4 border-t border-slate-200">
+              <ul className="lg:col-span-4 space-y-2 font-mono text-xs text-ink">
                 {item.highlights.map((h) => (
-                  <li
-                    key={h}
-                    className="flex items-center gap-2 font-mono text-xs text-ink"
-                  >
-                    <Layers className="w-3.5 h-3.5 text-cobalt shrink-0" />
-                    {h}
-                  </li>
+                  <li key={h}>· {h}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
+      </section>
 
-        <div className="max-w-3xl mx-auto px-4 text-center mt-16">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-sm font-medium transition-colors"
-          >
-            Discuss Your Architecture
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
+      <section className="py-20 bg-paper text-center">
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+        >
+          Discuss Your Architecture
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
       </section>
     </div>
   );

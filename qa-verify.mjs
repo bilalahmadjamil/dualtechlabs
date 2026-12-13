@@ -125,9 +125,27 @@ for (const vp of viewports) {
   );
 }
 
-// 5. Console & network errors
+// 5. All Routes Navigation & Overflow Check at 1280x800
+await page.setViewportSize({ width: 1280, height: 800 });
+const routes = ["/about", "/services", "/services/custom-software-engineering", "/approach", "/projects", "/technology", "/contact"];
+let routeFailures = [];
+for (const r of routes) {
+  await page.goto(`${BASE_URL}${r}`, { waitUntil: "networkidle" });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth
+  );
+  if (overflow) routeFailures.push(r);
+}
 record(
-  "V522-05",
+  "V522-05-routes",
+  "All Inner Routes Render Cleanly Without Overflow",
+  routeFailures.length === 0 ? "PASSED" : "FAILED",
+  routeFailures.length === 0 ? `Verified ${routes.length} routes` : `Overflow on: ${routeFailures.join(", ")}`
+);
+
+// 6. Console & network errors
+record(
+  "V522-06",
   "Zero Console Errors & Network Failures",
   consoleErrors.length === 0 && networkFailures.length === 0
     ? "PASSED"

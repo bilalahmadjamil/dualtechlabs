@@ -41,16 +41,16 @@ const phases = [
 
 export default function ApproachPage() {
   return (
-    <div className="bg-paper">
-      <section className="architectural-grid border-b border-slate-200 py-20 sm:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
+    <div className="bg-paper text-ink">
+      <section className="architectural-grid border-b border-zinc-900/10 py-20 sm:py-28">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
             Our Approach
           </span>
-          <h1 className="font-grotesque text-4xl sm:text-5xl font-bold text-ink mt-3 mb-6 leading-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink mt-4 mb-6 leading-[1.08]">
             Disciplined engineering, transparent cadence.
           </h1>
-          <p className="text-lg text-inkMuted leading-relaxed">
+          <p className="text-lg text-inkMuted leading-relaxed max-w-3xl">
             Great software is the result of clear architectural decisions made
             early, tight feedback loops, and zero tolerance for unnecessary
             complexity.
@@ -58,42 +58,40 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="bg-white border-b border-zinc-900/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
           {phases.map((item) => (
             <div
               key={item.phase}
-              className="rounded-2xl border border-slate-200 bg-paper p-7 sm:p-8 flex flex-col sm:flex-row sm:items-start gap-6"
+              className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline"
             >
-              <div className="shrink-0">
-                <span className="inline-block font-mono text-xs font-bold text-cobalt bg-cobalt/10 px-3 py-1.5 rounded-lg">
+              <div className="md:col-span-3">
+                <span className="font-mono text-xs font-semibold text-cobalt">
                   PHASE {item.phase}
                 </span>
-                <p className="font-mono text-[11px] text-inkMuted mt-2">
+                <p className="font-mono text-[11px] text-inkMuted mt-1">
                   {item.timeline}
                 </p>
               </div>
-              <div>
-                <h2 className="font-grotesque text-xl font-bold text-ink mb-2">
-                  {item.title}
-                </h2>
-                <p className="text-sm text-inkMuted leading-relaxed">
-                  {item.summary}
-                </p>
-              </div>
+              <h2 className="md:col-span-4 font-serif text-2xl sm:text-3xl font-normal text-ink">
+                {item.title}
+              </h2>
+              <p className="md:col-span-5 text-sm text-inkMuted leading-relaxed">
+                {item.summary}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="py-16 bg-paper text-center">
+      <section className="py-20 bg-paper text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="font-grotesque text-2xl sm:text-3xl font-bold text-ink mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mb-6">
             Ready to scope your next release?
           </h2>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cobalt hover:bg-cobaltHover text-white text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
           >
             Start a Project
             <ArrowUpRight className="w-4 h-4" />

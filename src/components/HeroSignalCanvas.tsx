@@ -8,9 +8,11 @@ export function HeroSignalCanvas() {
   const [active, setActive] = useState<Axis>("proprietary");
 
   return (
-    <div className="relative py-4">
-      {/* Subtle Top Axis Pill Switcher */}
-      <div className="flex items-center justify-end gap-2 mb-6">
+    <div className="relative py-2">
+      <div className="flex items-center justify-between gap-2 mb-5">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-inkMuted">
+          Architecture View
+        </span>
         <div
           role="tablist"
           aria-label="DualTech Labs architecture view"
@@ -45,9 +47,8 @@ export function HeroSignalCanvas() {
         </div>
       </div>
 
-      {/* Floating Interconnected Software Architecture Diagram */}
+      {/* Interconnected Architectural Workflow */}
       <div className="relative w-full aspect-[4/3] max-w-[540px] mx-auto">
-        {/* Curved Bezier Signal Connectors */}
         <svg
           viewBox="0 0 540 400"
           fill="none"
@@ -55,153 +56,126 @@ export function HeroSignalCanvas() {
           className="absolute inset-0 w-full h-full pointer-events-none"
           aria-hidden="true"
         >
-          {/* Left-top to Center */}
           <path
-            d="M150 95 C 200 95, 200 185, 240 185"
+            d="M165 92 C 205 92, 205 185, 240 185"
             stroke="#B83A1E"
             strokeWidth="1.5"
             strokeOpacity="0.55"
           />
-          {/* Left-mid to Center */}
           <path
-            d="M135 215 C 185 215, 195 200, 240 200"
+            d="M150 218 C 190 218, 200 202, 240 202"
             stroke="#18181B"
             strokeWidth="1.25"
             strokeOpacity="0.25"
           />
-          {/* Center to Top-right */}
           <path
-            d="M330 175 C 370 175, 370 85, 405 85"
+            d="M335 178 C 370 178, 370 86, 405 86"
             stroke="#B83A1E"
             strokeWidth="1.5"
             strokeOpacity="0.55"
           />
-          {/* Center to Mid-right */}
           <path
-            d="M330 198 C 365 198, 375 215, 405 215"
+            d="M335 200 C 365 200, 375 216, 405 216"
             stroke="#18181B"
             strokeWidth="1.25"
             strokeOpacity="0.25"
           />
-          {/* Center to Bottom-right */}
           <path
-            d="M310 230 C 330 290, 355 320, 395 320"
+            d="M312 235 C 332 292, 355 322, 395 322"
             stroke="#B83A1E"
             strokeWidth="1.5"
             strokeOpacity="0.45"
           />
-          {/* Center to Bottom-left */}
           <path
-            d="M250 230 C 230 285, 205 315, 165 315"
+            d="M250 235 C 230 288, 205 318, 165 318"
             stroke="#18181B"
             strokeWidth="1.25"
             strokeOpacity="0.25"
           />
-
-          {/* Connection Anchor Nodes */}
-          <circle cx="240" cy="185" r="3.5" fill="#B83A1E" />
-          <circle cx="330" cy="175" r="3.5" fill="#B83A1E" />
-          <circle cx="310" cy="230" r="3" fill="#B83A1E" />
+          <circle cx="240" cy="185" r="3" fill="#B83A1E" />
+          <circle cx="335" cy="178" r="3" fill="#B83A1E" />
+          <circle cx="312" cy="235" r="3" fill="#B83A1E" />
         </svg>
 
-        {/* Node 1: Top-Left (UI / Discovery Card) */}
-        <div className="absolute top-[8%] left-[2%] w-[36%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3.5 transition-transform duration-300 hover:-translate-y-0.5">
-          <div className="flex items-center gap-1.5 mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-cobalt" />
-            <span className="w-2 h-2 rounded-full bg-zinc-300" />
-            <span className="font-mono text-[9px] text-inkMuted ml-auto uppercase">
-              {active === "proprietary" ? "VENTURE.SPEC" : "DISCOVERY"}
-            </span>
-          </div>
-          <div className="space-y-1.5 mb-3">
-            <div className="h-2 w-4/5 rounded bg-zinc-200" />
-            <div className="h-1.5 w-3/5 rounded bg-zinc-100" />
-          </div>
-          <div className="flex gap-1.5">
-            <span className="h-4 w-12 rounded bg-cobalt/90" />
-            <span className="h-4 w-10 rounded border border-zinc-200 bg-paper" />
-          </div>
-        </div>
-
-        {/* Node 2: Mid-Left (Workflow Pipeline) */}
-        <div className="absolute top-[46%] left-[0%] w-[32%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3 transition-transform duration-300 hover:-translate-y-0.5">
-          <span className="font-mono text-[9px] text-inkMuted block mb-2">
-            {active === "proprietary" ? "PRODUCT CORE" : "WORKFLOW"}
+        {/* Node 1: Scope / Thesis */}
+        <div className="absolute top-[7%] left-[1%] w-[36%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-cobalt font-semibold uppercase block mb-1">
+            {active === "proprietary" ? "01 · THESIS" : "01 · DISCOVERY"}
           </span>
-          <div className="flex items-center gap-1.5">
-            <span className="h-5 flex-1 rounded bg-paperAlt border border-zinc-200" />
-            <span className="text-[10px] text-cobalt">→</span>
-            <span className="h-5 flex-1 rounded bg-cobalt/15 border border-cobalt/30" />
-          </div>
+          <p className="font-serif text-xs text-ink leading-snug">
+            {active === "proprietary"
+              ? "Validate unit economics & core problem."
+              : "Map workflows, constraints & scope."}
+          </p>
         </div>
 
-        {/* Center Core Node: System / Code Engine */}
-        <div className="absolute top-[36%] left-[37%] w-[28%] rounded-xl bg-white border border-cobalt/35 shadow-md p-3.5 transition-transform duration-300 hover:-translate-y-0.5">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[9px] font-semibold text-cobalt uppercase">
-              {active === "proprietary" ? "LAB ENGINE" : "CORE ARCH"}
+        {/* Node 2: Architecture */}
+        <div className="absolute top-[46%] left-[0%] w-[33%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-inkMuted uppercase block mb-1">
+            02 · DATA MODEL
+          </span>
+          <p className="text-[11px] text-ink font-medium leading-snug">
+            Schema &amp; API contracts
+          </p>
+        </div>
+
+        {/* Center Core Node */}
+        <div className="absolute top-[36%] left-[37%] w-[28%] rounded-lg bg-obsidian text-paper border border-obsidian shadow-md p-3.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="font-mono text-[9px] font-semibold text-zinc-300 uppercase">
+              {active === "proprietary" ? "LAB CORE" : "STUDIO CORE"}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
           </div>
-          <div className="space-y-1.5 font-mono text-[8px] text-inkMuted">
-            <div className="h-1.5 w-full rounded bg-zinc-800/80" />
-            <div className="h-1.5 w-4/5 rounded bg-cobalt/60" />
-            <div className="h-1.5 w-3/4 rounded bg-zinc-300" />
-            <div className="h-1.5 w-5/6 rounded bg-zinc-200" />
-          </div>
+          <p className="font-serif text-sm text-paper leading-snug">
+            {active === "proprietary"
+              ? "Owned Product Engine"
+              : "Senior-Led Delivery"}
+          </p>
         </div>
 
-        {/* Node 3: Top-Right (Graph / AI Reasoning) */}
-        <div className="absolute top-[6%] right-[2%] w-[30%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3 transition-transform duration-300 hover:-translate-y-0.5">
-          <span className="font-mono text-[9px] text-inkMuted block mb-2">
-            AI PIPELINE
+        {/* Node 3: AI & Logic */}
+        <div className="absolute top-[6%] right-[1%] w-[31%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-inkMuted uppercase block mb-1">
+            03 · APPLIED AI
           </span>
-          <div className="flex items-center justify-between px-1 py-1">
-            <span className="w-3 h-3 rounded-full bg-cobalt/20 border border-cobalt" />
-            <span className="h-[1px] flex-1 bg-zinc-300 mx-1" />
-            <span className="w-3 h-3 rounded-full bg-cobalt" />
-            <span className="h-[1px] flex-1 bg-zinc-300 mx-1" />
-            <span className="w-3 h-3 rounded-full bg-ink" />
-          </div>
+          <p className="text-[11px] text-ink font-medium leading-snug">
+            Deterministic guardrails &amp; evals
+          </p>
         </div>
 
-        {/* Node 4: Mid-Right (API / Telemetry) */}
-        <div className="absolute top-[44%] right-[0%] w-[30%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3 transition-transform duration-300 hover:-translate-y-0.5">
-          <span className="font-mono text-[9px] text-inkMuted block mb-2">
-            {active === "proprietary" ? "OWNED IP" : "CLIENT IP"}
+        {/* Node 4: IP & Ownership */}
+        <div className="absolute top-[45%] right-[0%] w-[31%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-cobalt font-semibold uppercase block mb-1">
+            {active === "proprietary" ? "OWNED IP" : "HYBRID IP"}
           </span>
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-cobalt" />
-              <span className="h-1.5 flex-1 rounded bg-zinc-200" />
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-ink" />
-              <span className="h-1.5 flex-1 rounded bg-zinc-200" />
-            </div>
-          </div>
+          <p className="text-[11px] text-ink font-medium leading-snug">
+            {active === "proprietary"
+              ? "DualTech Labs venture"
+              : "Client owns deliverables"}
+          </p>
         </div>
 
-        {/* Node 5: Bottom-Left (Document / Release) */}
-        <div className="absolute bottom-[4%] left-[10%] w-[30%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3 transition-transform duration-300 hover:-translate-y-0.5">
-          <span className="font-mono text-[9px] text-inkMuted block mb-1.5">
-            QA &amp; HANDOFF
+        {/* Node 5: QA */}
+        <div className="absolute bottom-[4%] left-[8%] w-[31%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-inkMuted uppercase block mb-1">
+            04 · VERIFY
           </span>
-          <div className="space-y-1">
-            <div className="h-1.5 w-full rounded bg-zinc-200" />
-            <div className="h-1.5 w-2/3 rounded bg-cobalt/40" />
-          </div>
+          <p className="text-[11px] text-ink font-medium leading-snug">
+            Automated E2E &amp; WCAG AA
+          </p>
         </div>
 
-        {/* Node 6: Bottom-Right (Production Ship) */}
-        <div className="absolute bottom-[6%] right-[6%] w-[30%] rounded-xl bg-white border border-zinc-900/10 shadow-sm p-3 transition-transform duration-300 hover:-translate-y-0.5">
-          <span className="font-mono text-[9px] text-cobalt font-semibold block mb-1.5">
-            PRODUCTION
+        {/* Node 6: Release */}
+        <div className="absolute bottom-[5%] right-[5%] w-[31%] rounded-lg bg-white border border-zinc-900/15 shadow-sm p-3">
+          <span className="font-mono text-[9px] text-cobalt font-semibold uppercase block mb-1">
+            05 · PRODUCTION
           </span>
-          <div className="flex items-center justify-between">
-            <span className="h-2 w-12 rounded bg-zinc-800" />
-            <span className="font-mono text-[9px] text-inkMuted">v1.0</span>
-          </div>
+          <p className="text-[11px] text-ink font-medium leading-snug">
+            {active === "proprietary"
+              ? "CMS-gated release"
+              : "Clean repo handoff"}
+          </p>
         </div>
       </div>
     </div>
