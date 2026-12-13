@@ -64,8 +64,8 @@
 | 12. **Overall page quality** | **7.9/10** | **7.4/10** | **7.7/10** | **7.6/10** | **7.9/10** | **7.7/10** | **7.6/10** | **7.4/10** |
 
 ### Remaining Weaknesses by Page
-- **`/services` (7.4/10):** The 4 cards still have uniform internal density (`SVG -> title -> summary -> outcome -> 4 checks -> link`); could be differentiated further or paired with discipline-level highlights.
-- **`/contact` (7.4/10):** Local-preview only until wired to a live email/CRM endpoint; relies on browser-native HTML5 validation bubbles rather than custom inline error states.
+- **`/services` (7.4/10):** The 4 cards share uniform internal structure (`SVG -> title -> summary -> typicalEngagement -> 3 deliverables -> link`); intentionally concise as an overview hub, though visual differentiation between cards could go further.
+- **`/contact` (7.6/10):** Now has custom accessible inline validation (`#name-error`, `#email-error`, `#message-error`), though still local-preview only until wired to a live email/CRM endpoint.
 - **`/technology` (7.6/10):** Clean and readable specification rows, though lacks interactive filtering or architectural trade-off case examples.
 
 ---
@@ -103,11 +103,11 @@
 - `E2E-02` **PASSED**: Self-hosted `@fontsource` `Newsreader` & `Inter` verified loaded.
 - `E2E-03` **PASSED**: `ProblemToProduct` tab switch, stage switch, and `Conceptual AI layer` toggle verified.
 - `E2E-04` **PASSED**: `DiscoveryModal` portaled outside `#page-shell`, background `inert` while open, form fill + preview submission, `Escape` close, `inert` cleared, focus restored.
-- `E2E-05` **PASSED**: Home zero horizontal overflow at `375×812`, `768×1024`, `1024×768`, `1280×800`, `1440×900`.
+- `E2E-05` **PASSED**: Home zero horizontal overflow at `360×800`, `375×812`, `480×854`, `768×1024`, `1024×768`, `1280×800`, `1440×900`.
 - `E2E-06` **PASSED**: `MobileNavDrawer` at `375×812` opens, closes on `Escape`, and restores focus to `"Open menu"`.
-- `E2E-07` **PASSED**: All 10 inner routes rendered at `1280×800`, `768×1024`, and `375×812` with `0` horizontal overflow.
-- `E2E-08` **PASSED**: `/contact` form fill, `"Preview project brief"`, and `"Reset preview"` verified.
-- `E2E-10` **PASSED**: `BlueprintExplorer` tab switching on `/projects` + `"Scope an AI & Automation project"` grammar on `/services/ai-systems-automation`.
+- `E2E-07` **PASSED**: All 10 inner routes rendered at `1280×800`, `768×1024`, and `375×812` with `0` horizontal overflow + mobile full-page screenshots captured and visually inspected.
+- `E2E-08` **PASSED**: `/contact` inline validation (`#name-error`, `#email-error`, `#message-error`), valid preview submission, and reset verified.
+- `E2E-10` **PASSED**: `BlueprintExplorer` keyboard `ArrowRight` tab switching on `/projects` + `"Scope an AI & Automation project"` grammar on `/services/ai-systems-automation`.
 - `E2E-09` **PASSED**: `0` console errors and `0` HTTP `>= 400` network failures.
 
 ### Staging
@@ -121,7 +121,7 @@
 
 ## 6. Production-Readiness Blockers & Prioritized Next Actions
 
-1. **Wire `/contact` and `DiscoveryModal` to a live email/CRM endpoint** and add custom inline field validation states.
+1. **Wire `/contact` and `DiscoveryModal` to a live email/CRM endpoint** (inline validation on `DiscoveryModal` can also be upgraded to match `/contact`).
 2. **Push branch and verify remote GitHub Actions CI run** + deploy a real **Staging URL** (e.g., Vercel preview).
 3. **Perform manual keyboard-only & screen-reader (NVDA/VoiceOver) testing** across all 11 pages.
 4. **Populate `/projects` and product listings** only when real proprietary ventures and verified client case studies are formally approved for release.

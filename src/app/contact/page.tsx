@@ -4,15 +4,42 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, Send } from "lucide-react";
 
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [scope, setScope] = useState("Custom Software Engineering");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  function validate(): FormErrors {
+    const next: FormErrors = {};
+    if (!name.trim()) next.name = "Please enter your name.";
+    if (!email.trim()) {
+      next.email = "Please enter your work email.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      next.email = "Please enter a valid email address.";
+    }
+    if (message.trim().length < 10) {
+      next.message = "Please share at least a brief sentence (10+ characters) on what you are building.";
+    }
+    return next;
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
   }
 
@@ -66,6 +93,7 @@ export default function ContactPage() {
                     setName("");
                     setEmail("");
                     setMessage("");
+                    setErrors({});
                   }}
                   className="mt-4 inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg border border-zinc-600 bg-white text-xs font-medium text-ink hover:bg-paperAlt transition-colors"
                 >
@@ -74,6 +102,7 @@ export default function ContactPage() {
               </div>
             ) : (
               <form
+                noValidate
                 onSubmit={handleSubmit}
                 className="rounded-xl border border-zinc-200 bg-paper/70 p-6 sm:p-9 space-y-6 shadow-sm"
               >
@@ -90,10 +119,22 @@ export default function ContactPage() {
                       type="text"
                       required
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
                       placeholder="Alex Morgan"
-                      className="w-full min-h-[44px] rounded-lg border border-zinc-400 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt"
+                      className={`w-full min-h-[44px] rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt ${
+                        errors.name ? "border-cobalt" : "border-zinc-400"
+                      }`}
                     />
+                    {errors.name && (
+                      <p id="name-error" role="alert" className="mt-1.5 text-xs text-cobalt">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label
@@ -107,10 +148,22 @@ export default function ContactPage() {
                       type="email"
                       required
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
                       placeholder="alex@company.com"
-                      className="w-full min-h-[44px] rounded-lg border border-zinc-400 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt"
+                      className={`w-full min-h-[44px] rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt ${
+                        errors.email ? "border-cobalt" : "border-zinc-400"
+                      }`}
                     />
+                    {errors.email && (
+                      <p id="email-error" role="alert" className="mt-1.5 text-xs text-cobalt">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -147,10 +200,22 @@ export default function ContactPage() {
                     rows={5}
                     required
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
                     placeholder="Tell us what you are building, your timeline, and what success looks like..."
-                    className="w-full rounded-lg border border-zinc-400 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt"
+                    className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-cobalt ${
+                      errors.message ? "border-cobalt" : "border-zinc-400"
+                    }`}
                   />
+                  {errors.message && (
+                    <p id="message-error" role="alert" className="mt-1.5 text-xs text-cobalt">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 <button

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Check } from "lucide-react";
 
 type Track = "client" | "proprietary";
@@ -137,9 +137,22 @@ export function ProblemToProduct() {
   const [track, setTrack] = useState<Track>("client");
   const [activeIndex, setActiveIndex] = useState(0);
   const [showAiLayer, setShowAiLayer] = useState(false);
+  const clientTabRef = useRef<HTMLButtonElement>(null);
+  const propTabRef = useRef<HTMLButtonElement>(null);
 
   const stages = stagesByTrack[track];
   const activeStage = stages[activeIndex];
+
+  function handleTrackKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next: Track = track === "client" ? "proprietary" : "client";
+      setTrack(next);
+      setActiveIndex(0);
+      if (next === "client") clientTabRef.current?.focus();
+      else propTabRef.current?.focus();
+    }
+  }
 
   return (
     <div className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden">
@@ -150,13 +163,18 @@ export function ProblemToProduct() {
           aria-label="Engineering track"
         >
           <button
+            ref={clientTabRef}
+            id="cadence-tab-client"
             type="button"
             role="tab"
             aria-selected={track === "client"}
+            aria-controls="cadence-tabpanel"
+            tabIndex={track === "client" ? 0 : -1}
             onClick={() => {
               setTrack("client");
               setActiveIndex(0);
             }}
+            onKeyDown={handleTrackKeyDown}
             className={`text-sm pb-1 transition-colors border-b-2 ${
               track === "client"
                 ? "border-cobalt text-ink font-medium"
@@ -166,13 +184,18 @@ export function ProblemToProduct() {
             Client projects
           </button>
           <button
+            ref={propTabRef}
+            id="cadence-tab-proprietary"
             type="button"
             role="tab"
             aria-selected={track === "proprietary"}
+            aria-controls="cadence-tabpanel"
+            tabIndex={track === "proprietary" ? 0 : -1}
             onClick={() => {
               setTrack("proprietary");
               setActiveIndex(0);
             }}
+            onKeyDown={handleTrackKeyDown}
             className={`text-sm pb-1 transition-colors border-b-2 ${
               track === "proprietary"
                 ? "border-cobalt text-ink font-medium"
@@ -219,7 +242,14 @@ export function ProblemToProduct() {
         })}
       </div>
 
-      <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div
+        id="cadence-tabpanel"
+        role="tabpanel"
+        aria-labelledby={
+          track === "client" ? "cadence-tab-client" : "cadence-tab-proprietary"
+        }
+        className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+      >
         <div className="lg:col-span-6 space-y-4">
           <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
             {activeStage.deliverable}

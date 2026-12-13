@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { BlueprintVisual } from "./PageVisuals";
 
@@ -60,7 +60,23 @@ const blueprints: BlueprintItem[] = [
 
 export function BlueprintExplorer() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = blueprints[activeIdx];
+
+  function handleTabKeyDown(e: React.KeyboardEvent<HTMLButtonElement>, idx: number) {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % blueprints.length;
+    else if (e.key === "ArrowLeft")
+      nextIdx = (idx - 1 + blueprints.length) % blueprints.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = blueprints.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      setActiveIdx(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -75,10 +91,17 @@ export function BlueprintExplorer() {
           return (
             <button
               key={bp.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              id={`blueprint-tab-${bp.id}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls={`blueprint-panel-${bp.id}`}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIdx(idx)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={`shrink-0 min-w-[240px] md:min-w-0 snap-start text-left rounded-xl p-5 border transition-all ${
                 isActive
                   ? "bg-white border-cobalt shadow-sm"
@@ -97,7 +120,12 @@ export function BlueprintExplorer() {
       </div>
 
       {/* ACTIVE ARCHITECTURAL PLATE */}
-      <div className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div
+        id={`blueprint-panel-${current.id}`}
+        role="tabpanel"
+        aria-labelledby={`blueprint-tab-${current.id}`}
+        className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+      >
         <div className="lg:col-span-5 bg-paper border-b lg:border-b-0 lg:border-r border-zinc-200/80 p-6 flex items-center justify-center">
           <div className="w-full max-w-md aspect-[360/150]">
             <BlueprintVisual index={activeIdx} />

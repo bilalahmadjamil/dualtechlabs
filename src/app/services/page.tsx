@@ -75,10 +75,10 @@ export default function ServicesPage() {
                       {service.summary}
                     </p>
                     <p className="text-sm text-ink border-l-2 border-cobalt pl-3 py-1 bg-paper/60 rounded-r">
-                      {service.outcome}
+                      {service.typicalEngagement}
                     </p>
-                    <ul className="space-y-2.5 pt-2">
-                      {service.deliverables.map((item) => (
+                    <ul className="space-y-2 pt-1">
+                      {service.deliverables.slice(0, 3).map((item) => (
                         <li
                           key={item}
                           className="flex items-start gap-2.5 text-sm text-ink"

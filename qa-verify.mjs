@@ -140,9 +140,11 @@ record(
   `inertOpen=${shellInertWhileOpen}, previewRecorded=${modalPreviewRecorded}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
 );
 
-// 5. All 5 Responsive Viewports + Full-Page Audits on Home
+// 5. All 6 Responsive Viewports (including 360px & 480px) + Full-Page Audits on Home
 const viewports = [
+  { name: "360-narrow", width: 360, height: 800, fullAlias: null },
   { name: "375-mobile", width: 375, height: 812, fullAlias: "audit-full-home-mobile.png" },
+  { name: "480-wide-mobile", width: 480, height: 854, fullAlias: null },
   { name: "768-tablet", width: 768, height: 1024, fullAlias: "audit-full-home-tablet.png" },
   { name: "1024-laptop", width: 1024, height: 768, fullAlias: null },
   { name: "1280-desktop", width: 1280, height: 800, fullAlias: null },
@@ -232,6 +234,22 @@ for (const r of routes) {
     () => document.documentElement.scrollWidth > window.innerWidth
   );
   if (mobileOverflow) routeFailures.push(`${r}(375)`);
+  if ([
+    "services",
+    "services-ai-systems-automation",
+    "projects",
+    "about",
+    "approach",
+    "technology",
+    "contact",
+  ].includes(slug)) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(100);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `audit-full-${slug}-mobile.png`),
+      fullPage: true,
+    });
+  }
 }
 record(
   "E2E-07-routes",
@@ -242,9 +260,14 @@ record(
     : `Overflow on: ${routeFailures.join(", ")}`
 );
 
-// 8. Contact Page Form Preview & Reset Journey
+// 8. Contact Page Inline Validation, Local Preview & Reset Journey
 await page.setViewportSize({ width: 1280, height: 800 });
 await page.goto(`${BASE_URL}/contact`, { waitUntil: "networkidle" });
+await page.getByRole("button", { name: "Preview project brief" }).click();
+const inlineErrorsVisible =
+  (await page.locator("#name-error").isVisible()) &&
+  (await page.locator("#email-error").isVisible()) &&
+  (await page.locator("#message-error").isVisible());
 await page.locator("#name").fill("Alex Morgan");
 await page.locator("#email").fill("alex@company.com");
 await page.locator("#message").fill("Scoping a customer portal.");
@@ -254,15 +277,17 @@ await page.getByRole("button", { name: "Reset preview" }).click();
 const contactReset = await page.locator("#name").isVisible();
 record(
   "E2E-08",
-  "Contact Form Local Preview & Reset Journey",
-  contactRecorded && contactReset ? "PASSED" : "FAILED",
-  `contactRecorded=${contactRecorded}, contactReset=${contactReset}`
+  "Contact Form Inline Validation, Local Preview & Reset Journey",
+  inlineErrorsVisible && contactRecorded && contactReset ? "PASSED" : "FAILED",
+  `inlineErrors=${inlineErrorsVisible}, contactRecorded=${contactRecorded}, contactReset=${contactReset}`
 );
 
-// 9. BlueprintExplorer Interactive Switching (/projects) & Service CTA Grammar (/services/ai-systems-automation)
+// 9. BlueprintExplorer Keyboard Tab Switching (/projects) & Service CTA Grammar (/services/ai-systems-automation)
 await page.setViewportSize({ width: 1280, height: 800 });
 await page.goto(`${BASE_URL}/projects`, { waitUntil: "networkidle" });
-await page.getByRole("tab", { name: /Multi-Tenant B2B SaaS Foundation/i }).click();
+const firstTab = page.getByRole("tab", { name: /Internal Product R&D/i });
+await firstTab.focus();
+await page.keyboard.press("ArrowRight");
 const saasVisible = await page.getByText("PostgreSQL row-level tenant isolation").isVisible();
 await page.getByRole("tab", { name: /Deterministic AI Document Pipeline/i }).click();
 const aiPipeVisible = await page.getByText("Strict JSON-schema validation").isVisible();
@@ -270,7 +295,7 @@ await page.goto(`${BASE_URL}/services/ai-systems-automation`, { waitUntil: "netw
 const grammarOk = await page.getByRole("link", { name: "Scope an AI & Automation project" }).isVisible();
 record(
   "E2E-10",
-  "BlueprintExplorer Switching & Service Detail Copy/Grammar",
+  "BlueprintExplorer Keyboard Tabs & Service Detail Copy/Grammar",
   saasVisible && aiPipeVisible && grammarOk ? "PASSED" : "FAILED",
   `saasVisible=${saasVisible}, aiPipeVisible=${aiPipeVisible}, grammarOk=${grammarOk}`
 );
