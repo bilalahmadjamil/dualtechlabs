@@ -57,45 +57,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. TWO EQUAL BUSINESS ARMS — HAIRLINE-DIVIDED EDITORIAL SPLIT */}
+      {/* 2. TWO EQUAL BUSINESS ARMS — EDITORIAL SPLIT WITH STRUCTURED SCOPE */}
       <section className="border-b border-zinc-900/10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-900/10">
-              <div className="py-16 sm:py-24 md:pr-14">
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
-                  Arm 01 · Proprietary Ventures
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-3 mb-4 leading-tight">
-                  Products we build and own.
-                </h2>
-                <p className="text-inkMuted leading-relaxed mb-6">
-                  We design, engineer, and operate our own software and AI
-                  products. Operating real products keeps our engineering
-                  standards grounded in production ownership—not theory.
-                </p>
-                <p className="font-mono text-xs text-inkMuted border-l-2 border-cobalt pl-3">
-                  Public product showcase is database-driven and remains hidden
-                  until each venture reaches its published release milestone.
-                </p>
+              <div className="py-12 sm:py-16 md:pr-14 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt font-semibold">
+                      Arm 01 · Proprietary Ventures
+                    </span>
+                    <span className="font-mono text-[11px] text-inkMuted">
+                      OWNED IP
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mb-4 leading-tight">
+                    Products we build and own.
+                  </h2>
+                  <p className="text-inkMuted leading-relaxed mb-6">
+                    We design, engineer, and operate our own software and AI
+                    products. Operating real products keeps our engineering
+                    standards grounded in production ownership—not theory.
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-zinc-900/10 space-y-2">
+                  <p className="font-mono text-xs text-ink">
+                    · Independent product brands · CMS-gated public releases
+                  </p>
+                  <p className="font-mono text-[11px] text-inkMuted">
+                    Public product showcase stays hidden until each venture
+                    reaches its published milestone.
+                  </p>
+                </div>
               </div>
 
-              <div className="py-16 sm:py-24 md:pl-14">
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
-                  Arm 02 · Client Engineering
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-3 mb-4 leading-tight">
-                  Systems we engineer for you.
-                </h2>
-                <p className="text-inkMuted leading-relaxed mb-6">
-                  From early-stage product discovery to full-stack engineering,
-                  AI workflows, and cloud architecture—we partner with founders
-                  and growing businesses to ship software they own outright.
-                </p>
-                <p className="font-mono text-xs text-inkMuted border-l-2 border-ink pl-3">
-                  Hybrid IP model: clients own commissioned deliverables and
-                  agreed IP; reusable internal tooling is licensed transparently.
-                </p>
+              <div className="py-12 sm:py-16 md:pl-14 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt font-semibold">
+                      Arm 02 · Client Engineering
+                    </span>
+                    <span className="font-mono text-[11px] text-inkMuted">
+                      HYBRID IP
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mb-4 leading-tight">
+                    Systems we engineer for you.
+                  </h2>
+                  <p className="text-inkMuted leading-relaxed mb-6">
+                    From early-stage product discovery to full-stack
+                    engineering, AI workflows, and cloud architecture—we partner
+                    with founders and growing businesses to ship software they
+                    own outright.
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-zinc-900/10 space-y-2">
+                  <p className="font-mono text-xs text-ink">
+                    · Idea-to-production delivery · Full repository transfer
+                  </p>
+                  <p className="font-mono text-[11px] text-inkMuted">
+                    Clients own commissioned deliverables; reusable internal
+                    tooling is licensed transparently.
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -103,7 +128,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. CORE SERVICES — EDITORIAL INDEX */}
-      <section className="py-24 sm:py-32 bg-paper border-b border-zinc-900/10">
+      <section className="py-16 sm:py-24 bg-paper border-b border-zinc-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-900/15">
@@ -159,7 +184,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. DELIVERY MODEL — SELECTIVE OBSIDIAN CONTRAST BAND */}
-      <section className="py-24 sm:py-32 bg-obsidian text-paper architectural-grid-dark border-b border-slateBorder">
+      <section className="py-16 sm:py-24 bg-obsidian text-paper architectural-grid-dark border-b border-slateBorder">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -244,7 +269,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. PROBLEM-TO-PRODUCT INTERACTIVE DEMONSTRATOR */}
-      <section className="py-24 sm:py-32 bg-paper border-b border-zinc-900/10">
+      <section className="py-16 sm:py-24 bg-paper border-b border-zinc-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl mb-12">
@@ -267,7 +292,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. EDITORIAL CONVERSION BAND */}
-      <section className="py-24 sm:py-36 bg-white">
+      <section className="py-20 sm:py-28 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
