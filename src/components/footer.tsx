@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-obsidian text-slate-300 border-t border-slateBorder">
+    <footer className="bg-obsidian text-zinc-300 border-t border-slateBorder">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slateBorder">
           <div className="md:col-span-5 space-y-4">
@@ -14,13 +14,10 @@ export function Footer() {
               build theirs. Senior-led product architecture, engineering, and
               elastic delivery teams.
             </p>
-            <p className="font-mono text-xs text-zinc-400">
-              DUALTECH LABS · PRODUCT ENGINEERING STUDIO
-            </p>
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <h3 className="text-xs font-medium text-zinc-400">
               Studio
             </h3>
             <ul className="space-y-2 text-sm">
@@ -48,7 +45,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <h3 className="text-xs font-medium text-zinc-400">
               Services
             </h3>
             <ul className="space-y-2 text-sm">
@@ -88,18 +85,18 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <h3 className="text-xs font-medium text-zinc-400">
               Engage
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Start a Project
+                <Link href="/services" className="hover:text-white transition-colors">
+                  Explore Services
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Book Discovery Call
+                  Start a Project
                 </Link>
               </li>
             </ul>
@@ -108,7 +105,7 @@ export function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} DualTech Labs. All rights reserved.</p>
-          <p className="font-mono">Architecture · Engineering · Delivery</p>
+          <p>Senior-led architecture and product engineering.</p>
         </div>
       </div>
     </footer>

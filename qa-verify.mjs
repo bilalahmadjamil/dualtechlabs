@@ -72,12 +72,17 @@ record(
   JSON.stringify(fonts)
 );
 
-// 3. Modal accessibility: open, background inert, Escape close, focus restore
+// 3. Modal accessibility: open, screenshot, background inert, Escape close, focus restore
 const trigger = page.getByRole("button", { name: "Start a Project" });
 await trigger.focus();
 await trigger.click();
 const dialog = page.getByRole("dialog");
 await dialog.waitFor({ state: "visible", timeout: 5000 });
+await page.waitForTimeout(150);
+await page.screenshot({
+  path: path.join(SCREENSHOT_DIR, "modal-open-desktop.png"),
+  fullPage: false,
+});
 const modalVisible = await dialog.isVisible();
 const shellInertWhileOpen = await page.evaluate(() =>
   document.getElementById("page-shell")?.hasAttribute("inert")
@@ -99,13 +104,13 @@ record(
   `modalVisible=${modalVisible}, inertOpen=${shellInertWhileOpen}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
 );
 
-// 4. All 5 Responsive Viewports + Screenshots (375, 768, 1024, 1280, 1440)
+// 4. All 5 Responsive Viewports + Full-Page Audits (375, 768, 1024, 1280, 1440)
 const viewports = [
-  { name: "375-mobile", width: 375, height: 812 },
-  { name: "768-tablet", width: 768, height: 1024 },
-  { name: "1024-laptop", width: 1024, height: 768 },
-  { name: "1280-desktop", width: 1280, height: 800 },
-  { name: "1440-large", width: 1440, height: 900 },
+  { name: "375-mobile", width: 375, height: 812, fullAlias: "audit-full-home-mobile.png" },
+  { name: "768-tablet", width: 768, height: 1024, fullAlias: "audit-full-home-tablet.png" },
+  { name: "1024-laptop", width: 1024, height: 768, fullAlias: null },
+  { name: "1280-desktop", width: 1280, height: 800, fullAlias: null },
+  { name: "1440-large", width: 1440, height: 900, fullAlias: "audit-full-home-desktop.png" },
 ];
 for (const vp of viewports) {
   await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -117,6 +122,12 @@ for (const vp of viewports) {
     path: path.join(SCREENSHOT_DIR, `home-${vp.name}.png`),
     fullPage: false,
   });
+  if (vp.fullAlias) {
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, vp.fullAlias),
+      fullPage: true,
+    });
+  }
   record(
     `V522-04-${vp.width}`,
     `Responsive Layout (${vp.width}x${vp.height})`,
@@ -125,8 +136,16 @@ for (const vp of viewports) {
   );
 }
 
-// 5. All Routes Navigation & Overflow Check at Desktop (1280x800) & Mobile (375x812) + Screenshots
-const routes = ["/about", "/services", "/services/custom-software-engineering", "/approach", "/projects", "/technology", "/contact"];
+// 5. All Inner Routes Navigation, Full-Page Screenshots & Overflow Check at Desktop (1280), Tablet (768), Mobile (375)
+const routes = [
+  "/about",
+  "/services",
+  "/services/custom-software-engineering",
+  "/approach",
+  "/projects",
+  "/technology",
+  "/contact",
+];
 let routeFailures = [];
 for (const r of routes) {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -138,9 +157,16 @@ for (const r of routes) {
   if (desktopOverflow) routeFailures.push(`${r}(1280)`);
   const slug = r.replace(/\//g, "-").replace(/^-/, "");
   await page.screenshot({
-    path: path.join(SCREENSHOT_DIR, `page-${slug}-desktop.png`),
-    fullPage: false,
+    path: path.join(SCREENSHOT_DIR, `audit-full-${slug}-desktop.png`),
+    fullPage: true,
   });
+
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.waitForTimeout(150);
+  const tabletOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth
+  );
+  if (tabletOverflow) routeFailures.push(`${r}(768)`);
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.waitForTimeout(150);
@@ -148,18 +174,14 @@ for (const r of routes) {
     () => document.documentElement.scrollWidth > window.innerWidth
   );
   if (mobileOverflow) routeFailures.push(`${r}(375)`);
-  if (["services", "approach", "about"].includes(slug)) {
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, `page-${slug}-mobile.png`),
-      fullPage: false,
-    });
-  }
 }
 record(
   "V522-05-routes",
-  "All Inner Routes Render Cleanly Without Overflow (Desktop & Mobile)",
+  "All Inner Routes Render Cleanly Without Overflow (Desktop, Tablet, Mobile)",
   routeFailures.length === 0 ? "PASSED" : "FAILED",
-  routeFailures.length === 0 ? `Verified ${routes.length} routes at 1280px & 375px` : `Overflow on: ${routeFailures.join(", ")}`
+  routeFailures.length === 0
+    ? `Verified ${routes.length} routes at 1280px, 768px & 375px`
+    : `Overflow on: ${routeFailures.join(", ")}`
 );
 
 // 6. Console & network errors

@@ -58,7 +58,7 @@ export function DiscoveryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -67,12 +67,12 @@ export function DiscoveryModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="discovery-modal-title"
-        className="w-full max-w-lg bg-paper border border-zinc-600 shadow-2xl p-6 sm:p-8 relative"
+        className="w-full max-w-lg rounded-xl bg-white border border-zinc-200 shadow-2xl p-6 sm:p-8 relative"
       >
-        <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-zinc-900/10">
+        <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-zinc-200">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
-              Local Preview · Discovery Inquiry
+            <span className="text-xs font-medium text-cobalt">
+              Local preview · Discovery inquiry
             </span>
             <h2
               id="discovery-modal-title"
@@ -86,7 +86,7 @@ export function DiscoveryModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-inkMuted hover:text-ink border border-transparent hover:border-zinc-600 transition-colors"
+            className="min-w-[44px] min-h-[44px] rounded-lg inline-flex items-center justify-center text-inkMuted hover:text-ink border border-transparent hover:border-zinc-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -96,10 +96,10 @@ export function DiscoveryModal({
           <div className="py-6 text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 text-cobalt mx-auto" />
             <h3 className="font-serif text-xl font-medium text-ink">
-              Local Preview Recorded
+              Local preview recorded
             </h3>
             <p className="text-sm text-inkMuted">
-              Thank you, {name || "there"}. This is a local prototype preview—no
+              Thank you, {name || "there"}. This is a local prototype preview; no
               external email or calendar booking has been sent yet.
             </p>
             <button
@@ -111,7 +111,7 @@ export function DiscoveryModal({
                 setBrief("");
                 onClose();
               }}
-              className="mt-2 min-h-[44px] px-5 py-2.5 bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+              className="mt-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
             >
               Done
             </button>
@@ -127,9 +127,9 @@ export function DiscoveryModal({
             <div>
               <label
                 htmlFor="modal-name"
-                className="block font-mono text-xs uppercase text-inkMuted mb-1.5"
+                className="block text-xs font-medium text-inkMuted mb-1.5"
               >
-                Name
+                Your name
               </label>
               <input
                 id="modal-name"
@@ -138,15 +138,15 @@ export function DiscoveryModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full min-h-[44px] border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full min-h-[44px] rounded-lg border border-zinc-400 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
               <label
                 htmlFor="modal-email"
-                className="block font-mono text-xs uppercase text-inkMuted mb-1.5"
+                className="block text-xs font-medium text-inkMuted mb-1.5"
               >
-                Work Email
+                Work email
               </label>
               <input
                 id="modal-email"
@@ -155,15 +155,15 @@ export function DiscoveryModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@company.com"
-                className="w-full min-h-[44px] border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full min-h-[44px] rounded-lg border border-zinc-400 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
               <label
                 htmlFor="modal-brief"
-                className="block font-mono text-xs uppercase text-inkMuted mb-1.5"
+                className="block text-xs font-medium text-inkMuted mb-1.5"
               >
-                Project Brief
+                Project brief
               </label>
               <textarea
                 id="modal-brief"
@@ -172,22 +172,22 @@ export function DiscoveryModal({
                 value={brief}
                 onChange={(e) => setBrief(e.target.value)}
                 placeholder="What are you building and what is your target timeline?"
-                className="w-full border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full rounded-lg border border-zinc-400 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div className="pt-2 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-4 py-2.5 border border-zinc-600 bg-white text-sm font-medium text-ink hover:bg-zinc-100 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm font-medium text-ink hover:bg-paper transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium shadow-sm transition-colors"
               >
-                Preview Submission
+                Preview submission
                 <Send className="w-4 h-4" />
               </button>
             </div>

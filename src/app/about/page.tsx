@@ -90,13 +90,15 @@ export default function AboutPage() {
       <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 md:gap-6 max-w-full pb-2 md:pb-0">
-            {principles.map((p) => (
+            {principles.map((p, idx) => (
               <div
                 key={p.title}
                 className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl p-6 sm:p-8 card-elevated space-y-3"
               >
-                <div className="w-8 h-0.5 bg-cobalt" aria-hidden="true" />
-                <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink pt-1">
+                <span className="font-serif text-lg text-cobalt block">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink">
                   {p.title}
                 </h3>
                 <p className="text-sm sm:text-base text-inkMuted leading-relaxed">

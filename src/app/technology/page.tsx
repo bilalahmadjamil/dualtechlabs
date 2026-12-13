@@ -60,9 +60,12 @@ export default function TechnologyPage() {
             {stackGroups.map((group, idx) => (
               <article
                 key={group.category}
-                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl p-6 sm:p-8 card-elevated flex flex-col justify-between gap-6"
+                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col justify-between"
               >
-                <div className="flex items-start justify-between gap-4">
+                <div className="p-5 sm:p-6 bg-paper/70 border-b border-zinc-200/80">
+                  <TechnologyVisual index={idx} />
+                </div>
+                <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
                       {group.category}
@@ -71,18 +74,17 @@ export default function TechnologyPage() {
                       {group.summary}
                     </p>
                   </div>
-                  <TechnologyVisual index={idx} />
-                </div>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200/80">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-3 py-1.5 rounded-md bg-paper text-xs font-medium text-ink border border-zinc-200/80"
-                    >
-                      {item}
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200/80">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="px-3 py-1.5 rounded-md bg-paper text-xs font-medium text-ink border border-zinc-200/80"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}

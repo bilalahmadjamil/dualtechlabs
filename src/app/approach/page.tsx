@@ -61,6 +61,12 @@ export default function ApproachPage() {
       {/* 4 ELEVATED PHASE CARDS (HORIZONTAL SNAP RAIL ON MOBILE, 4-COL ON DESKTOP) */}
       <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hidden lg:grid grid-cols-4 gap-5 mb-4 px-6" aria-hidden="true">
+            <div className="h-0.5 bg-cobalt/80 rounded-full" />
+            <div className="h-0.5 bg-zinc-200 rounded-full" />
+            <div className="h-0.5 bg-zinc-200 rounded-full" />
+            <div className="h-0.5 bg-cobalt/80 rounded-full" />
+          </div>
           <div className="flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 max-w-full pb-2 lg:pb-0">
             {phases.map((item) => (
               <article
