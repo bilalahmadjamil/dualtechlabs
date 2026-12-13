@@ -91,7 +91,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openModal(false)}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium shadow-sm transition-colors"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4" />

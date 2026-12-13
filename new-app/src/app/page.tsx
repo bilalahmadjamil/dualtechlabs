@@ -33,14 +33,14 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 bg-cobalt hover:bg-cobaltHover text-paper font-medium text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper font-medium text-sm shadow-sm transition-colors"
                 >
                   Book a Discovery Call
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 bg-paper hover:bg-paperAlt text-ink border border-zinc-600 font-medium text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-white hover:bg-paperAlt text-ink border border-zinc-300 font-medium text-sm transition-colors"
                 >
                   Explore Capabilities
                   <ArrowRight className="w-4 h-4" />
