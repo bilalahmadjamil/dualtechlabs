@@ -16,8 +16,8 @@ export default function ServicesPage() {
     <div className="bg-white text-ink">
       {/* SPLIT 50/50 EDITORIAL COVER */}
       <section className="py-12 sm:py-16 border-b border-zinc-200/80 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-12 lg:gap-y-6 items-center">
+          <div className="lg:col-span-7 lg:self-end space-y-5">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
               Engineering and product capabilities built for production.
             </h1>
@@ -25,20 +25,9 @@ export default function ServicesPage() {
               From initial domain modeling to production infrastructure, each
               discipline is led by senior engineers and product designers.
             </p>
-            <div className="flex overflow-x-auto no-scrollbar gap-2.5 pt-2 max-w-full">
-              {servicesData.map((s) => (
-                <a
-                  key={s.slug}
-                  href={`#${s.slug}`}
-                  className="shrink-0 px-4 py-2.5 rounded-lg border border-zinc-200 bg-paper/70 hover:border-cobalt hover:text-cobalt text-xs font-medium text-ink transition-colors"
-                >
-                  {s.shortTitle}
-                </a>
-              ))}
-            </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:row-span-2 lg:self-center">
             <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-zinc-200 shadow-sm">
               <Image
                 src="/images/cover-services.jpg"
@@ -49,6 +38,18 @@ export default function ServicesPage() {
                 sizes="(max-width: 1024px) 100vw, 42vw"
               />
             </div>
+          </div>
+
+          <div className="lg:col-span-7 lg:self-start flex overflow-x-auto no-scrollbar gap-2.5 pt-1 max-w-full">
+            {servicesData.map((s) => (
+              <a
+                key={s.slug}
+                href={`#${s.slug}`}
+                className="shrink-0 min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-lg border border-zinc-200 bg-paper/70 hover:border-cobalt hover:text-cobalt text-xs font-medium text-ink transition-colors"
+              >
+                {s.shortTitle}
+              </a>
+            ))}
           </div>
         </div>
       </section>
