@@ -6,21 +6,29 @@ import { X, CheckCircle2, Send } from "lucide-react";
 interface DiscoveryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  restoreFocusTo?: React.MutableRefObject<HTMLElement | null>;
 }
 
-export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
+export function DiscoveryModal({
+  isOpen,
+  onClose,
+  restoreFocusTo,
+}: DiscoveryModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const fallbackFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const shell = document.getElementById("page-shell");
+
     if (isOpen) {
-      previousFocusRef.current = document.activeElement as HTMLElement | null;
-      // Move focus into the dialog
+      fallbackFocusRef.current = document.activeElement as HTMLElement | null;
+      shell?.setAttribute("inert", "");
+
       requestAnimationFrame(() => {
         closeBtnRef.current?.focus();
       });
@@ -34,19 +42,23 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
       document.addEventListener("keydown", handleKeyDown);
       return () => {
         document.removeEventListener("keydown", handleKeyDown);
+        shell?.removeAttribute("inert");
       };
-    } else if (previousFocusRef.current) {
-      // Restore focus to the element that triggered the modal
-      previousFocusRef.current.focus();
-      previousFocusRef.current = null;
+    } else {
+      shell?.removeAttribute("inert");
+      const target = restoreFocusTo?.current || fallbackFocusRef.current;
+      if (target && document.contains(target)) {
+        target.focus();
+      }
+      fallbackFocusRef.current = null;
     }
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, restoreFocusTo]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -55,16 +67,16 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="discovery-modal-title"
-        className="w-full max-w-lg rounded-2xl bg-paper border border-zinc-200 shadow-2xl p-6 sm:p-8 relative"
+        className="w-full max-w-lg bg-paper border border-zinc-600 shadow-2xl p-6 sm:p-8 relative"
       >
-        <div className="flex items-start justify-between gap-4 mb-6">
+        <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-zinc-900/10">
           <div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
-              Discovery Call
+              Local Preview · Discovery Inquiry
             </span>
             <h2
               id="discovery-modal-title"
-              className="font-grotesque text-2xl font-bold text-ink mt-1"
+              className="font-serif text-2xl sm:text-3xl font-normal text-ink mt-1"
             >
               Scope your product with us
             </h2>
@@ -74,7 +86,7 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-lg text-inkMuted hover:text-ink hover:bg-zinc-200/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-inkMuted hover:text-ink border border-transparent hover:border-zinc-600 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -83,12 +95,12 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
         {submitted ? (
           <div className="py-6 text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 text-cobalt mx-auto" />
-            <h3 className="font-grotesque text-lg font-bold text-ink">
-              Request Logged
+            <h3 className="font-serif text-xl font-medium text-ink">
+              Local Preview Recorded
             </h3>
             <p className="text-sm text-inkMuted">
-              Thank you, {name || "there"}. Our core engineering leadership will
-              respond within one business day.
+              Thank you, {name || "there"}. This is a local prototype preview—no
+              external email or calendar booking has been sent yet.
             </p>
             <button
               type="button"
@@ -99,7 +111,7 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
                 setBrief("");
                 onClose();
               }}
-              className="mt-2 px-5 py-2.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+              className="mt-2 min-h-[44px] px-5 py-2.5 bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
             >
               Done
             </button>
@@ -126,7 +138,7 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full min-h-[44px] border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
@@ -143,7 +155,7 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@company.com"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full min-h-[44px] border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div>
@@ -160,22 +172,22 @@ export function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps) {
                 value={brief}
                 onChange={(e) => setBrief(e.target.value)}
                 placeholder="What are you building and what is your target timeline?"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
+                className="w-full border border-zinc-600 bg-white px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
             <div className="pt-2 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm font-medium text-ink hover:bg-zinc-50 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 border border-zinc-600 bg-white text-sm font-medium text-ink hover:bg-zinc-100 transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
               >
-                Send Request
+                Preview Submission
                 <Send className="w-4 h-4" />
               </button>
             </div>

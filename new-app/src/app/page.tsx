@@ -1,140 +1,164 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Code2,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { servicesData } from "@/data/services";
 import { ProblemToProduct } from "@/components/ProblemToProduct";
 
-const capabilities = [
-  {
-    tag: "PROPRIETARY LAB",
-    title: "Internal Product R&D",
-    image: "/images/studio-architecture.jpeg",
-    description:
-      "We build and operate our own software products—keeping our engineering standards sharp through real-world production ownership.",
-    metrics: ["Zero-bloat architecture", "Edge-first performance"],
-  },
-  {
-    tag: "CLIENT ARCHITECTURE",
-    title: "B2B SaaS & Operations Platforms",
-    image: "/images/product-engineering.jpeg",
-    description:
-      "End-to-end design and engineering for founders and businesses replacing fragmented tools with unified, reliable software.",
-    metrics: ["Type-safe full stack", "Role-based access & auditability"],
-  },
-  {
-    tag: "APPLIED AI",
-    title: "Deterministic AI Workflows",
-    image: "/images/ai-systems.jpeg",
-    description:
-      "Document extraction, RAG knowledge systems, and human-in-the-loop automation built with strict evaluation harnesses.",
-    metrics: ["Measurable accuracy", "Cost & latency guardrails"],
-  },
-];
-
 export default function HomePage() {
   return (
-    <div>
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden architectural-grid border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm mb-8">
-              <span className="w-2 h-2 rounded-full bg-cobalt" />
-              <span className="font-mono text-xs font-medium text-inkMuted tracking-wide uppercase">
-                Software Product Engineering Studio
-              </span>
+    <div className="bg-paper text-ink">
+      {/* 1. EDITORIAL HERO — LIGHT-FIRST, ARCHITECTURAL, GENEROUS WHITESPACE */}
+      <section className="border-b border-zinc-900/10 architectural-grid">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-cobalt mb-6">
+                01 · Technology Products &amp; Engineering Studio
+              </p>
+
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-[-0.025em] text-ink leading-[1.06] mb-8">
+                We build our own products.{" "}
+                <span className="italic text-cobalt">
+                  And help ambitious teams build theirs.
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-inkMuted leading-relaxed max-w-xl mb-10">
+                DualTech Labs is a product engineering company with two equal
+                mandates: creating proprietary software and AI products, and
+                partnering with businesses to take complex ideas from discovery
+                to production.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 bg-cobalt hover:bg-cobaltHover text-paper font-medium text-sm transition-colors"
+                >
+                  Book a Discovery Call
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 bg-paper hover:bg-paperAlt text-ink border border-zinc-600 font-medium text-sm transition-colors"
+                >
+                  Explore Capabilities
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
-            <h1 className="font-grotesque text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.06] mb-6">
-              Building proprietary software products and helping businesses{" "}
-              <span className="font-serif italic font-normal text-cobalt">
-                build theirs.
-              </span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-inkMuted leading-relaxed max-w-2xl mb-10">
-              DualTech Labs pairs senior product architecture with disciplined
-              full-stack engineering. We design, build, and ship resilient
-              digital products—without agency bloat or buzzword theater.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-white font-medium text-sm shadow-sm transition-colors"
-              >
-                Book a Discovery Call
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-ink border border-slate-300 font-medium text-sm transition-colors"
-              >
-                Explore Services
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="lg:col-span-5">
+              <div className="border border-zinc-900/15 bg-white p-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian">
+                  <Image
+                    src="/images/studio-architecture.jpeg"
+                    alt="DualTech Labs architectural product study"
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                  />
+                </div>
+                <div className="pt-3 px-1 flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span>DUALTECH LABS · EDITORIAL STUDY</span>
+                  <span>01 / ARCH</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. CORE SERVICES */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
+      {/* 2. TWO EQUAL BUSINESS ARMS — HAIRLINE-DIVIDED EDITORIAL SPLIT */}
+      <section className="border-b border-zinc-900/10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-                Core Capabilities
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-900/10">
+            <div className="py-14 sm:py-20 md:pr-12">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+                Arm 01 · Proprietary Ventures
               </span>
-              <h2 className="font-grotesque text-3xl sm:text-4xl font-bold text-ink mt-2">
-                Focused engineering, end to end.
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-3 mb-4 leading-tight">
+                Products we build and own.
+              </h2>
+              <p className="text-inkMuted leading-relaxed mb-6">
+                We design, engineer, and operate our own software and AI
+                products. Operating real products keeps our engineering standards
+                grounded in production ownership—not theory.
+              </p>
+              <p className="font-mono text-xs text-inkMuted border-l-2 border-cobalt pl-3">
+                Public product showcase is database-driven and remains hidden
+                until each venture reaches its published release milestone.
+              </p>
+            </div>
+
+            <div className="py-14 sm:py-20 md:pl-12">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+                Arm 02 · Client Engineering
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-3 mb-4 leading-tight">
+                Systems we engineer for you.
+              </h2>
+              <p className="text-inkMuted leading-relaxed mb-6">
+                From early-stage product discovery to full-stack engineering, AI
+                workflows, and cloud architecture—we partner with founders and
+                growing businesses to ship software they own outright.
+              </p>
+              <p className="font-mono text-xs text-inkMuted border-l-2 border-ink pl-3">
+                Hybrid IP model: clients own commissioned deliverables and
+                agreed IP; reusable internal tooling is licensed transparently.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CORE SERVICES — EDITORIAL INDEX (NO GENERIC SAAS CARD GRIDS) */}
+      <section className="py-20 sm:py-28 bg-paper border-b border-zinc-900/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-900/15">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+                02 · Capabilities
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-2">
+                Outcome-led engineering across four disciplines.
               </h2>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors min-h-[44px]"
             >
-              View all services
+              All service specifications
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="divide-y divide-zinc-900/10">
             {servicesData.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-paper p-7 hover:border-cobalt/50 hover:bg-white transition-all flex flex-col justify-between"
+                className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline hover:bg-white/70 transition-colors px-2"
               >
-                <div>
-                  <span className="font-mono text-[11px] font-semibold text-inkMuted">
-                    {service.eyebrow}
-                  </span>
-                  <h3 className="font-grotesque text-xl font-bold text-ink mt-2 mb-3 group-hover:text-cobalt transition-colors flex items-center justify-between">
+                <div className="lg:col-span-3 font-mono text-xs text-inkMuted">
+                  {service.eyebrow}
+                </div>
+                <div className="lg:col-span-4">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink group-hover:text-cobalt transition-colors flex items-center gap-2">
                     {service.title}
-                    <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                   </h3>
-                  <p className="text-sm text-inkMuted leading-relaxed mb-6">
+                </div>
+                <div className="lg:col-span-5 space-y-3">
+                  <p className="text-sm text-inkMuted leading-relaxed">
                     {service.summary}
                   </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200/80">
-                  {service.stack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[11px] px-2.5 py-1 rounded bg-white border border-slate-200 text-inkMuted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-ink">
+                    {service.stack.slice(0, 4).map((tech) => (
+                      <span key={tech}>· {tech}</span>
+                    ))}
+                  </div>
                 </div>
               </Link>
             ))}
@@ -142,77 +166,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. FLEXIBLE DELIVERY MODEL */}
-      <section className="py-20 sm:py-24 bg-obsidian text-white architectural-grid-dark border-b border-slateBorder">
+      {/* 4. DELIVERY MODEL — SELECTIVE OBSIDIAN CONTRAST BAND */}
+      <section className="py-20 sm:py-28 bg-obsidian text-paper architectural-grid-dark border-b border-slateBorder">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyanSignal">
-                Delivery Model
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                03 · Operating Model
               </span>
-              <h2 className="font-grotesque text-3xl sm:text-4xl font-bold leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal leading-tight text-paper">
                 Senior core leadership.{" "}
-                <span className="text-slate-400">
-                  Elastic specialist teams when scope demands it.
+                <span className="italic text-zinc-400">
+                  On-demand specialist teams when scope requires.
                 </span>
               </h2>
-              <p className="text-slate-300 leading-relaxed">
-                Traditional agencies sell you senior partners in the pitch and
-                hand your codebase to junior generalists. We operate differently:
-                a dedicated core team owns architecture, product quality, and
-                delivery leadership from day one—assembling vetted,
-                project-specific specialists only when the scope requires them.
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                We do not claim an inflated permanent headcount. Our core team
+                owns product architecture, technical direction, and code quality
+                from day one—assembling vetted, project-specific specialists
+                only when the scope genuinely demands it.
               </p>
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-cyanSignal hover:text-white transition-colors"
-                >
-                  How our studio operates
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 text-sm font-medium text-paper underline underline-offset-4 hover:text-zinc-300 transition-colors min-h-[44px]"
+              >
+                Read our operating principles
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-slateSurface border border-slateBorder p-6 space-y-3">
-                <ShieldCheck className="w-6 h-6 text-cobaltLight" />
-                <h3 className="font-grotesque font-bold text-lg">
-                  Core Leadership
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-slateBorder">
+              <div className="p-7 border-r border-b border-slateBorder space-y-2">
+                <span className="font-mono text-xs text-zinc-400">01</span>
+                <h3 className="font-serif text-xl text-paper">
+                  Direct Accountability
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Direct accountability for system architecture, code review,
-                  and product decisions—no account-manager telephone game.
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  You work directly with the senior engineers architecting your
+                  system—no account-manager handoffs.
                 </p>
               </div>
-              <div className="rounded-2xl bg-slateSurface border border-slateBorder p-6 space-y-3">
-                <Users className="w-6 h-6 text-cyanSignal" />
-                <h3 className="font-grotesque font-bold text-lg">
-                  Project-Specific Scale
+              <div className="p-7 border-r border-b border-slateBorder space-y-2">
+                <span className="font-mono text-xs text-zinc-400">02</span>
+                <h3 className="font-serif text-xl text-paper">
+                  Elastic Capacity
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Flexible capacity for specialized AI, infrastructure, or
-                  design sprints without carrying permanent overhead.
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Scale into specialized AI, design, or infrastructure sprints
+                  without carrying permanent agency overhead.
                 </p>
               </div>
-              <div className="rounded-2xl bg-slateSurface border border-slateBorder p-6 space-y-3">
-                <Code2 className="w-6 h-6 text-cobaltLight" />
-                <h3 className="font-grotesque font-bold text-lg">
-                  Production Ownership
+              <div className="p-7 border-r border-b border-slateBorder space-y-2">
+                <span className="font-mono text-xs text-zinc-400">03</span>
+                <h3 className="font-serif text-xl text-paper">
+                  Clean IP Handover
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Clean repositories, automated tests, and full IP handoff so
-                  your internal team can take over seamlessly.
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Automated tests, CI/CD, and clear documentation so your
+                  internal team can own every repository.
                 </p>
               </div>
-              <div className="rounded-2xl bg-slateSurface border border-slateBorder p-6 space-y-3">
-                <Layers className="w-6 h-6 text-cyanSignal" />
-                <h3 className="font-grotesque font-bold text-lg">
-                  Transparent Cadence
+              <div className="p-7 border-r border-b border-slateBorder space-y-2">
+                <span className="font-mono text-xs text-zinc-400">04</span>
+                <h3 className="font-serif text-xl text-paper">
+                  Honest Commitments
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Weekly shipped milestones, staging previews, and clear scope
-                  tracking from kickoff to launch.
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  No fabricated metrics, no invented client logos, and no
+                  inflated claims—just verifiable engineering work.
                 </p>
               </div>
             </div>
@@ -220,19 +241,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. PROBLEM-TO-PRODUCT INTERACTIVE DEMONSTRATOR */}
-      <section className="py-20 sm:py-24 bg-paper border-b border-slate-200">
+      {/* 5. PROBLEM-TO-PRODUCT INTERACTIVE DEMONSTRATOR */}
+      <section className="py-20 sm:py-28 bg-paper border-b border-zinc-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-              Interactive Architecture
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+              04 · Problem → Product
             </span>
-            <h2 className="font-grotesque text-3xl sm:text-4xl font-bold text-ink mt-2">
-              From ambiguous problem to production software.
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mt-2">
+              How an ambiguous problem becomes production software.
             </h2>
             <p className="text-sm text-inkMuted mt-3 leading-relaxed">
-              Explore how DualTech Labs scopes, architects, and ships both
-              client platforms and proprietary lab products.
+              Interactive illustrative demonstration of our four-stage workflow
+              across client product engineering and proprietary ventures.
             </p>
           </div>
 
@@ -240,96 +261,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SELECTED CAPABILITIES */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-                Capabilities &amp; Lab Focus
-              </span>
-              <h2 className="font-grotesque text-3xl sm:text-4xl font-bold text-ink mt-2">
-                Built for real-world operational load.
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors"
-            >
-              Explore capabilities
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {capabilities.map((cap) => (
-              <div
-                key={cap.title}
-                className="rounded-2xl border border-slate-200 bg-paperAlt/60 overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative h-48 w-full border-b border-slate-200 bg-obsidian">
-                    <Image
-                      src={cap.image}
-                      alt={cap.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-7">
-                    <span className="font-mono text-[11px] font-semibold text-cobalt">
-                      {cap.tag}
-                    </span>
-                    <h3 className="font-grotesque text-xl font-bold text-ink mt-2 mb-3">
-                      {cap.title}
-                    </h3>
-                    <p className="text-sm text-inkMuted leading-relaxed">
-                      {cap.description}
-                    </p>
-                  </div>
-                </div>
-                <ul className="space-y-2 px-7 pb-7 pt-4 border-t border-slate-200">
-                  {cap.metrics.map((m) => (
-                    <li
-                      key={m}
-                      className="flex items-center gap-2 font-mono text-xs text-ink"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-cobalt shrink-0" />
-                      {m}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CLOSING CTA */}
-      <section className="py-20 sm:py-24 bg-paper architectural-grid">
+      {/* 6. EDITORIAL CONVERSION BAND */}
+      <section className="py-24 sm:py-32 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-            Start a Conversation
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+            05 · Start a Conversation
           </span>
-          <h2 className="font-grotesque text-3xl sm:text-4xl font-bold text-ink mt-3 mb-4">
-            Have a product problem worth solving properly?
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-ink mt-4 mb-6 leading-tight">
+            Have a product problem worth solving{" "}
+            <span className="italic text-cobalt">properly?</span>
           </h2>
-          <p className="text-base sm:text-lg text-inkMuted max-w-2xl mx-auto mb-8">
+          <p className="text-base sm:text-lg text-inkMuted max-w-2xl mx-auto mb-10">
             Tell us what you are building. You will speak directly with the
             engineering leadership who will scope and architect your system.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-white font-medium text-sm shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 bg-cobalt hover:bg-cobaltHover text-paper font-medium text-sm transition-colors"
             >
-              Scope Your Project
+              Submit a Project Brief
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/approach"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-ink border border-slate-300 font-medium text-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 bg-paper hover:bg-paperAlt text-ink border border-zinc-600 font-medium text-sm transition-colors"
             >
               Read Our Approach
             </Link>

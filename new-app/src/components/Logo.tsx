@@ -8,8 +8,11 @@ interface LogoProps {
 }
 
 /**
- * DualTech Labs Master Logo: Offset Signal Plane (v5.2.2 Unified Master)
- * Palette: #18181B (Ink), #B83A1E (Signature Accent), #F8F7F4 (Paper)
+ * DualTech Labs Master Logo: Candidate A — Paired Offset Signal Planes
+ * 48x48 integer coordinate grid with true 5-unit L-shaped separation channel:
+ * - Base Slab: M6 17H28V42H6V17Z
+ * - Offset Signal Plane: M20 6H42V28H33V12H20V6Z
+ * Official Wordmark: DUALTECH LABS (uppercase architectural treatment)
  */
 export function Logo({
   variant = "color",
@@ -21,46 +24,31 @@ export function Logo({
     variant === "white" ? "#F8F7F4" : variant === "dark" ? "#18181B" : "#18181B";
   const topPlane =
     variant === "white"
-      ? "#E4E2DC"
+      ? "#D4D4D8"
       : variant === "dark"
-      ? "#3F3F46"
+      ? "#52525B"
       : "#B83A1E";
-  const signalStroke =
-    variant === "white"
-      ? "#18181B"
-      : variant === "dark"
-      ? "#F8F7F4"
-      : "#F8F7F4";
-  const nodeFill = variant === "white" ? "#18181B" : "#F8F7F4";
   const textColor = variant === "white" ? "text-paper" : "text-ink";
 
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <svg
         width={size}
         height={size}
-        viewBox="0 0 64 64"
+        viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect x="8" y="20" width="36" height="36" rx="7" fill={basePlane} />
-        <rect x="20" y="8" width="36" height="36" rx="7" fill={topPlane} />
-        <path
-          d="M27 20H44V37"
-          stroke={signalStroke}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="44" cy="20" r="3" fill={nodeFill} />
+        <path d="M6 17H28V42H6V17Z" fill={basePlane} />
+        <path d="M20 6H42V28H33V12H20V6Z" fill={topPlane} />
       </svg>
       {showWordmark && (
         <span
-          className={`font-grotesque font-bold tracking-tight text-lg leading-none ${textColor}`}
+          className={`font-sans font-semibold tracking-[0.12em] text-xs sm:text-sm uppercase leading-none ${textColor}`}
         >
-          DualTech Labs
+          DUALTECH LABS
         </span>
       )}
     </span>

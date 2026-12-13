@@ -35,11 +35,11 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "DualTech Labs — Software Product Engineering Studio",
-    template: "%s | DualTech Labs",
+    default: "DUALTECH LABS — Technology Products & Product Engineering",
+    template: "%s | DUALTECH LABS",
   },
   description:
-    "Building proprietary software products and helping businesses build theirs. Senior-led product architecture, custom software engineering, AI systems, and cloud platforms.",
+    "DualTech Labs builds proprietary software products and partners with ambitious businesses to architect, design, and engineer theirs.",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -59,10 +59,20 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${grotesque.variable} ${newsreader.variable} ${mono.variable}`}
     >
-      <body className="bg-paper text-ink font-sans antialiased selection:bg-cobalt selection:text-white min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="bg-paper text-ink font-sans antialiased selection:bg-cobalt selection:text-paper min-h-screen flex flex-col">
+        <div id="page-shell" className="min-h-screen flex flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-obsidian focus:text-paper focus:px-4 focus:py-2.5 focus:text-xs focus:font-mono"
+          >
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

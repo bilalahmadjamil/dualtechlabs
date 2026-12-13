@@ -1,25 +1,27 @@
-# Project Handover — DualTech Labs Website
+# DualTech Labs — Single Source of Truth (ChatGPT Research & Decisions)
 
-## 1. Completed Work Recovered
-- **Existing Application (`/`):** Next.js 14.1.4 + Tailwind CSS + Framer Motion + Three.js (`@react-three/fiber`, `lenis`, `gsap`). Preserved intact on `main`.
-- **Design & Strategy Research (`DESIGN_RESEARCH.md`):** 2,500+ line research document covering philosophy, homepage architecture, 3D/motion language, visual identity, client psychology, competitive analysis, SEO architecture, and performance.
-- **SEO Strategy (`docs/SEO_STRATEGY.md`):** 2026 buyer-intent keyword strategy, AI Overview citation strategy, and manual service page plan (avoiding scaled-content penalties).
-- **Refinement v5 Identity Validation Suite (`Downloads/dualtech_labs_refinement_v5_identity_validation_suite.html`):** Latest finalized brand identity system, including:
-  - **Logo:** Offset Signal Plane Symbol (Full-Colour, Black Monochrome, White Monochrome), Horizontal Wordmark Lockup, and Favicons.
-  - **Color System:** Obsidian (`#0A0D12`), Slate Surface (`#131822`), Slate Border (`#242D3D`), Cobalt (`#1D4ED8` / `#1E40AF` / `#3B82F6`), Cyan Signal (`#06B6D4` / `#38BDF8`), Paper (`#F8FAFC` / `#F1F5F9`), Ink (`#0F172A` / `#475569`).
-  - **Typography:** Space Grotesk (Display/Grotesque), Inter (UI/Body), Newsreader (Editorial Serif), JetBrains Mono (Technical Spec/Labels).
+This document captures **exclusively** the brand strategy, creative direction, and technical roadmap established in our ChatGPT creative-direction thread (`v1 → v5.2.1 → v5.2.2`).
 
-## 2. Finalized Decisions
-- **Positioning:** *"Building proprietary software products and helping businesses build theirs."*
-- **Delivery Model:** Core team responsible for delivery leadership and essential capabilities, with the ability to assemble dedicated project-specific teams when scope requires—never falsely claiming a large permanent in-house headcount.
-- **Aesthetic Direction:** High-craft engineering studio aesthetic ("Architectural Signal" — crisp paper/slate contrast, cobalt primary, subtle architectural grid, zero generic AI purple/neon/glassmorphism).
+## 1. Locked Strategic & Brand Decisions
+- **Business Model (Equal Priority):**
+  1. **Proprietary Products:** Developing and owning our own software and AI products (database-driven CMS; hidden until marked `Published` — no fake/empty portfolio at launch).
+  2. **Client Product Engineering:** Idea-to-launch-to-growth engineering for startups, growing businesses, and enterprises globally.
+- **Team & IP Model:**
+  - **Core Team + On-Demand Specialist Teams:** Core team owns architecture, leadership, and quality; elastic specialists join when scope requires (honest scalability, no inflated headcount).
+  - **Hybrid IP Ownership:** Clients own commissioned deliverables and agreed IP; DualTech Labs retains its independently developed products and reusable internal technology (defined in agreements).
+- **Honesty & Credibility:** Zero fabricated clients, logos, testimonials, stats, awards, or dates. Brand-led, not personality-led.
+- **Visual Direction:** Light-first, editorial, architectural, and refined. Avoid dark/neon AI aesthetics, glossy 3D/metallic looks, and generic SaaS card templates.
+- **Approved Palette:**
+  - Primary Canvas (Warm Alabaster): `#F8F7F4`
+  - Primary Ink (Basalt Charcoal): `#18181B`
+  - Brand Accent (Oxidized Terracotta): `#B83A1E`
+  - Secondary Dark Surface (Deep Obsidian): `#141518`
+- **Typography:** `Newsreader` (lead editorial display candidate) + `Inter` (UI/body) + `JetBrains Mono` (sparingly for technical annotations), compared fairly against `Space Grotesk + Inter`.
+- **Signature Experience:** Interactive **Problem → Product** journey (deterministic-first, optional conceptual AI layer clearly labeled as illustrative).
 
-## 3. Assets & References Available
-- `dualtech_labs_refinement_v5_identity_validation_suite.html` (embedded SVGs & design tokens)
-- `gemini-svg.svg` through `gemini-svg (5).svg` in `Downloads`
-- `public/favicon*`, `apple-touch-icon.png`, `android-chrome-*.png` in root `public/`
-
-## 4. What Is Missing / Next Steps
-- **New Branch & App:** `feature/new-brand-website` branch with independent `/new-app` Next.js 14 application.
-- **Multi-Page Architecture:** Home, About, Services (+ individual service detail pages), Approach, Projects/Capabilities, Technology, Contact.
-- **Verified Client Proof:** No invented testimonials, logos, awards, or stats; use clear capability/architecture demonstrations and explicit placeholders where client-supplied case studies will plug in.
+## 2. Where the ChatGPT Thread Left Off (`v5.2.2` Gate)
+Before building the final production website, the thread stopped at **Refinement v5.2.2** with these remaining decisions & checks:
+1. **Logo Master Selection:** Choose between **Candidate A** (Paired-Plane / 5-unit separation gutter) vs. **Candidate B** (Internal `7×13` negative-space cut-out), and unify one exact SVG geometry across all exports.
+2. **Wordmark Casing Decision:** Settle official casing (`DUALTECH LABS` uppercase vs. `DualTech Labs` title case) with genuine outlined SVG paths.
+3. **Final Typography Sign-Off:** Confirm `Newsreader + Inter` vs. `Space Grotesk + Inter` on the actual homepage composition.
+4. **12-Item Technical & QA Checklist:** Palette restoration, unified SVG/favicon/app-icon math, mobile menu `Escape` + focus restoration, modal `cancel`/`inert` cleanup, `prefers-reduced-motion`, safe DOM rendering (`createElement`/`textContent`), real homepage testing across `375px`, `768px`, `1024px`, `1280px`, `1440px`, and honest prototype disclosures.
