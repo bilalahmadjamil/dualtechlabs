@@ -9,6 +9,10 @@ interface RevealProps {
   className?: string;
 }
 
+/**
+ * Subtle editorial reveal that NEVER hides content at opacity: 0
+ * so full-page renders, anchor jumps, and fast scrolling always show 100% of content.
+ */
 export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -18,11 +22,11 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ y: 10 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.55,
+        duration: 0.45,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}

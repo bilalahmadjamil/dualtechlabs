@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 
-const PORT = 3005;
+const PORT = Number(process.env.QA_PORT || 3005);
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 const SCREENSHOT_DIR = path.resolve("docs/screenshots");
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });

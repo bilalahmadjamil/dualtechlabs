@@ -9,12 +9,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slateBorder">
           <div className="md:col-span-5 space-y-4">
             <Logo variant="white" size={30} />
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-zinc-300 max-w-sm leading-relaxed">
               Building proprietary software products and helping businesses
               build theirs. Senior-led product architecture, engineering, and
               elastic delivery teams.
             </p>
-            <p className="font-mono text-xs text-slate-500">
+            <p className="font-mono text-xs text-zinc-400">
               DUALTECH LABS · PRODUCT ENGINEERING STUDIO
             </p>
           </div>
@@ -106,7 +106,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} DualTech Labs. All rights reserved.</p>
           <p className="font-mono">Architecture · Engineering · Delivery</p>
         </div>

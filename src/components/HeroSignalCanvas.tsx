@@ -49,11 +49,10 @@ export function HeroSignalCanvas() {
             role="tab"
             aria-selected={active === "proprietary"}
             onClick={() => setActive("proprietary")}
-            className={`px-3 py-1.5 transition-colors ${
-              active === "proprietary"
+            className={`px-3 py-1.5 transition-colors ${active === "proprietary"
                 ? "bg-ink text-paper"
                 : "text-inkMuted hover:text-ink"
-            }`}
+              }`}
           >
             01 · Own
           </button>
@@ -62,11 +61,10 @@ export function HeroSignalCanvas() {
             role="tab"
             aria-selected={active === "client"}
             onClick={() => setActive("client")}
-            className={`px-3 py-1.5 transition-colors ${
-              active === "client"
+            className={`px-3 py-1.5 transition-colors ${active === "client"
                 ? "bg-ink text-paper"
                 : "text-inkMuted hover:text-ink"
-            }`}
+              }`}
           >
             02 · Client
           </button>
@@ -108,9 +106,9 @@ export function HeroSignalCanvas() {
               prefersReduced
                 ? undefined
                 : {
-                    x: active === "proprietary" ? 0 : -18,
-                    y: active === "proprietary" ? 0 : 12,
-                  }
+                  x: active === "proprietary" ? 0 : -18,
+                  y: active === "proprietary" ? 0 : 12,
+                }
             }
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -123,18 +121,27 @@ export function HeroSignalCanvas() {
               prefersReduced
                 ? undefined
                 : {
-                    x: active === "proprietary" ? 0 : 18,
-                    y: active === "proprietary" ? 0 : -12,
-                  }
+                  x: active === "proprietary" ? 0 : 18,
+                  y: active === "proprietary" ? 0 : -12,
+                }
             }
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <path d="M206 32H316V142H270V62H206V32Z" fill="#B83A1E" />
           </motion.g>
 
-          {/* Coordinate Ticks */}
-          <circle cx="138" cy="78" r="3" fill="#B83A1E" />
-          <circle cx="316" cy="32" r="3" fill="#18181B" />
+          {/* Coordinate Ticks & Architectural Labels */}
+          <circle cx="138" cy="78" r="3.5" fill="#B83A1E" />
+          <circle cx="316" cy="32" r="3.5" fill="#18181B" />
+          <text x="28" y="190" fill="#52525B" fontSize="10" fontFamily="monospace">
+            BASE: PRODUCT CORE
+          </text>
+          <text x="330" y="36" fill="#52525B" fontSize="10" fontFamily="monospace">
+            SIGNAL: DELIVERY
+          </text>
+          <text x="330" y="220" fill="#71717A" fontSize="9" fontFamily="monospace">
+            48×48 DATUM · 5U GAP
+          </text>
         </svg>
       </div>
 

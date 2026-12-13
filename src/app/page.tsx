@@ -12,8 +12,8 @@ export default function HomePage() {
       <section className="border-b border-zinc-900/15 architectural-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
           <div className="pb-12 sm:pb-16 border-b border-zinc-900/15">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-cobalt mb-6">
-              01 · Technology Products &amp; Engineering Studio
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] text-cobalt mb-6">
+              01 · Technology Products &amp; Engineering
             </p>
 
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-[5.25rem] font-normal tracking-[-0.03em] text-ink leading-[0.98] max-w-5xl">
