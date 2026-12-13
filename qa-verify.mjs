@@ -36,13 +36,21 @@ await page.evaluate(() => document.fonts.ready);
 // 0. Desktop Hero Hover Expansion & Dual-Layer CTA Clickability
 const heroSlider = page.getByRole("slider", { name: "Explore DualTech Labs two mandates" });
 await page.mouse.move(250, 350);
-await page.waitForTimeout(150);
+await page.waitForTimeout(350);
 const leftHoverVal = Number(await heroSlider.getAttribute("aria-valuenow"));
+await page.screenshot({
+  path: path.join(SCREENSHOT_DIR, "hero-hover-left-1440.png"),
+  fullPage: false,
+});
 await page.mouse.move(1190, 350);
-await page.waitForTimeout(150);
+await page.waitForTimeout(350);
 const rightHoverVal = Number(await heroSlider.getAttribute("aria-valuenow"));
+await page.screenshot({
+  path: path.join(SCREENSHOT_DIR, "hero-hover-right-1440.png"),
+  fullPage: false,
+});
 await page.mouse.move(720, 50);
-await page.waitForTimeout(150);
+await page.waitForTimeout(250);
 const heroHoverOk = leftHoverVal > 50 && rightHoverVal < 50;
 
 await page.getByRole("link", { name: "Explore services" }).first().click();
@@ -163,6 +171,7 @@ const viewports = [
 ];
 for (const vp of viewports) {
   await page.setViewportSize({ width: vp.width, height: vp.height });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(200);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
@@ -172,8 +181,6 @@ for (const vp of viewports) {
     fullPage: false,
   });
   if (vp.fullAlias) {
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(100);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, vp.fullAlias),
       fullPage: true,
