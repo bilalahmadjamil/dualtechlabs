@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { servicesData } from "@/data/services";
 import { ProblemToProduct } from "@/components/ProblemToProduct";
+import { HeroSignalCanvas } from "@/components/HeroSignalCanvas";
 
 export default function HomePage() {
   return (
@@ -49,22 +49,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="border border-zinc-900/15 bg-white p-3">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-obsidian">
-                  <Image
-                    src="/images/studio-architecture.jpeg"
-                    alt="DualTech Labs architectural product study"
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                  />
-                </div>
-                <div className="pt-3 px-1 flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>DUALTECH LABS · EDITORIAL STUDY</span>
-                  <span>01 / ARCH</span>
-                </div>
-              </div>
+              <HeroSignalCanvas />
             </div>
           </div>
         </div>
