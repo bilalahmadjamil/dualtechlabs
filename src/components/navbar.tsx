@@ -48,7 +48,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-zinc-900/10">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -114,7 +114,7 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="lg:hidden border-t border-zinc-900/10 bg-paper px-4 py-5 space-y-1"
+            className="lg:hidden border-t border-zinc-200/80 bg-white px-4 py-5 space-y-1"
           >
             {navLinks.map((link) => {
               const isActive =

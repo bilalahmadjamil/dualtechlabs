@@ -33,7 +33,7 @@ page.on("response", (res) => {
 await page.goto(BASE_URL, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 
-// 1. Approved Palette check (#F8F7F4, #18181B, #B83A1E)
+// 1. Approved Palette check (#FFFFFF canvas, #18181B ink, #B83A1E accent)
 const palette = await page.evaluate(() => {
   const bodyBg = getComputedStyle(document.body).backgroundColor;
   const h1 = document.querySelector("h1");
@@ -44,12 +44,12 @@ const palette = await page.evaluate(() => {
 });
 
 const paletteOk =
-  palette.bodyBg === "rgb(248, 247, 244)" &&
+  palette.bodyBg === "rgb(255, 255, 255)" &&
   palette.h1Color === "rgb(24, 24, 27)" &&
   palette.ctaBg === "rgb(184, 58, 30)";
 record(
   "V522-01",
-  "Approved Palette (#F8F7F4, #18181B, #B83A1E)",
+  "Approved Palette (#FFFFFF, #18181B, #B83A1E)",
   paletteOk ? "PASSED" : "FAILED",
   JSON.stringify(palette)
 );
@@ -125,22 +125,41 @@ for (const vp of viewports) {
   );
 }
 
-// 5. All Routes Navigation & Overflow Check at 1280x800
-await page.setViewportSize({ width: 1280, height: 800 });
+// 5. All Routes Navigation & Overflow Check at Desktop (1280x800) & Mobile (375x812) + Screenshots
 const routes = ["/about", "/services", "/services/custom-software-engineering", "/approach", "/projects", "/technology", "/contact"];
 let routeFailures = [];
 for (const r of routes) {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${BASE_URL}${r}`, { waitUntil: "networkidle" });
-  const overflow = await page.evaluate(
+  await page.waitForTimeout(150);
+  const desktopOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
   );
-  if (overflow) routeFailures.push(r);
+  if (desktopOverflow) routeFailures.push(`${r}(1280)`);
+  const slug = r.replace(/\//g, "-").replace(/^-/, "");
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `page-${slug}-desktop.png`),
+    fullPage: false,
+  });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(150);
+  const mobileOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth
+  );
+  if (mobileOverflow) routeFailures.push(`${r}(375)`);
+  if (["services", "approach", "about"].includes(slug)) {
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, `page-${slug}-mobile.png`),
+      fullPage: false,
+    });
+  }
 }
 record(
   "V522-05-routes",
-  "All Inner Routes Render Cleanly Without Overflow",
+  "All Inner Routes Render Cleanly Without Overflow (Desktop & Mobile)",
   routeFailures.length === 0 ? "PASSED" : "FAILED",
-  routeFailures.length === 0 ? `Verified ${routes.length} routes` : `Overflow on: ${routeFailures.join(", ")}`
+  routeFailures.length === 0 ? `Verified ${routes.length} routes at 1280px & 375px` : `Overflow on: ${routeFailures.join(", ")}`
 );
 
 // 6. Console & network errors

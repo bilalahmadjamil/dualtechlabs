@@ -105,25 +105,25 @@ export function InteractiveHero() {
           </div>
         </div>
 
-        {/* CLIPPED FOREGROUND LAYER (LEFT WORLD): WARM ALABASTER #F8F7F4 — PROPRIETARY VENTURES */}
+        {/* CLIPPED FOREGROUND LAYER (LEFT WORLD): PURE WHITE #FFFFFF — PROPRIETARY VENTURES */}
         <motion.div
           style={
             prefersReduced
               ? { clipPath: "inset(0 50% 0 0)" }
               : { clipPath }
           }
-          className="absolute inset-0 bg-paper text-ink"
+          className="absolute inset-0 bg-white text-ink"
         >
           <Image
             src="/images/hero-editorial.jpg"
             alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
             fill
             priority
-            className="object-cover -scale-x-100 opacity-35"
+            className="object-cover -scale-x-100 opacity-30"
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#F8F7F4] via-[#F8F7F4]/85 to-[#F8F7F4]/35"
+            className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/40"
             aria-hidden="true"
           />
 
@@ -176,8 +176,8 @@ export function InteractiveHero() {
 
       {/* MOBILE & TABLET STACKED DUAL WORLDS (< lg) */}
       <div className="lg:hidden">
-        {/* Top Alabaster World */}
-        <div className="relative overflow-hidden bg-paper text-ink px-4 sm:px-6 py-16 sm:py-20 border-b border-zinc-900/10">
+        {/* Top White World */}
+        <div className="relative overflow-hidden bg-white text-ink px-4 sm:px-6 py-10 sm:py-14 border-b border-zinc-200">
           <Image
             src="/images/hero-editorial.jpg"
             alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
@@ -207,7 +207,7 @@ export function InteractiveHero() {
         </div>
 
         {/* Bottom Obsidian World */}
-        <div className="relative overflow-hidden bg-obsidian text-paper px-4 sm:px-6 py-16 sm:py-20">
+        <div className="relative overflow-hidden bg-obsidian text-paper px-4 sm:px-6 py-10 sm:py-14">
           <Image
             src="/images/studio-craft.jpg"
             alt="Sunlit limestone design table with anodized aluminum details and architectural sketches"

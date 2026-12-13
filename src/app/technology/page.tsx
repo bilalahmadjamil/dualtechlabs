@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageCover } from "@/components/PageCover";
+import { TechnologyVisual } from "@/components/PageVisuals";
 
 export const metadata: Metadata = {
   title: "Technology",
@@ -10,49 +10,83 @@ export const metadata: Metadata = {
 const stackGroups = [
   {
     category: "Frontend and Product UI",
+    summary:
+      "Accessible, server-first interfaces built for fast initial paint and long-term maintainability.",
     items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS", "WCAG 2.1 AA"],
   },
   {
     category: "Backend and Data",
+    summary:
+      "Strongly typed APIs and relational storage with clear schema migrations and predictable latency.",
     items: ["Node.js", "Python / FastAPI", "PostgreSQL", "Redis", "REST & GraphQL"],
   },
   {
     category: "AI and Automation",
+    summary:
+      "Production AI workflows grounded in schema validation, retrieval accuracy, and evaluation suites.",
     items: ["OpenAI & Gemini APIs", "RAG Pipelines", "Vector Search", "Evaluation Harnesses"],
   },
   {
     category: "Cloud and Delivery",
+    summary:
+      "Reproducible infrastructure, automated browser verification, and clean repository handover.",
     items: ["AWS", "Vercel", "Docker", "GitHub Actions", "Playwright E2E"],
   },
 ];
 
 export default function TechnologyPage() {
   return (
-    <div className="bg-paper text-ink">
-      <PageCover
-        imageSrc="/images/cover-services.jpg"
-        imageAlt="Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta"
-        title="Boringly reliable where it counts. Modern where it matters."
-        subtitle="We choose battle-tested technologies with strong ecosystems, type safety, and long-term hiring availability so your product never depends on obscure frameworks."
-      />
+    <div className="bg-white text-ink">
+      {/* ARCHITECTURAL GRID EDITORIAL HEADER */}
+      <section className="py-14 sm:py-20 bg-white architectural-grid border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-5">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
+              Boringly reliable where it counts. Modern where it matters.
+            </h1>
+            <p className="text-base sm:text-lg text-inkMuted leading-relaxed">
+              We choose battle-tested technologies with strong ecosystems, type
+              safety, and long-term hiring availability so your product never
+              depends on obscure frameworks.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <section className="bg-white border-b border-zinc-900/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
-          {stackGroups.map((group) => (
-            <div
-              key={group.category}
-              className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline"
-            >
-              <h2 className="md:col-span-5 font-serif text-2xl sm:text-3xl font-normal text-ink">
-                {group.category}
-              </h2>
-              <div className="md:col-span-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink">
-                {group.items.map((item) => (
-                  <span key={item}>· {item}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+      {/* 2x2 BENTO STACK MATRIX (HORIZONTAL SNAP RAIL ON MOBILE) */}
+      <section className="py-12 sm:py-20 bg-paper/40 border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-6 max-w-full pb-2 md:pb-0">
+            {stackGroups.map((group, idx) => (
+              <article
+                key={group.category}
+                className="min-w-[84%] sm:min-w-[60%] md:min-w-0 snap-start rounded-xl p-6 sm:p-8 card-elevated flex flex-col justify-between gap-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-2">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
+                      {group.category}
+                    </h2>
+                    <p className="text-sm text-inkMuted leading-relaxed">
+                      {group.summary}
+                    </p>
+                  </div>
+                  <TechnologyVisual index={idx} />
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-200/80">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1.5 rounded-md bg-paper text-xs font-medium text-ink border border-zinc-200/80"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </div>

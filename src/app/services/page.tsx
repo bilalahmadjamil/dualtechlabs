@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { servicesData } from "@/data/services";
-import { PageCover } from "@/components/PageCover";
+import { ServiceVisual } from "@/components/PageVisuals";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -12,75 +13,96 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="bg-paper text-ink">
-      <PageCover
-        imageSrc="/images/cover-services.jpg"
-        imageAlt="Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta"
-        title="Engineering and product capabilities built for production."
-        subtitle="Four focused disciplines where architecture, interface design, and business outcomes meet."
-      >
-        <div className="grid grid-cols-2 sm:grid-cols-4 border border-zinc-900/15 bg-white/95 backdrop-blur-sm divide-y sm:divide-y-0 sm:divide-x divide-zinc-900/10">
-          {servicesData.map((s) => (
-            <a
-              key={s.slug}
-              href={`#${s.slug}`}
-              className="p-4 hover:bg-paperAlt/60 transition-colors"
-            >
-              <span className="font-serif text-sm sm:text-base text-ink block">
-                {s.shortTitle}
-              </span>
-            </a>
-          ))}
-        </div>
-      </PageCover>
-
-      <section className="bg-white border-b border-zinc-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
-          {servicesData.map((service) => (
-            <div
-              id={service.slug}
-              key={service.slug}
-              className="py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start scroll-mt-20"
-            >
-              <div className="lg:col-span-7 space-y-4">
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink">
-                  {service.title}
-                </h2>
-                <p className="text-base text-inkMuted leading-relaxed">
-                  {service.summary}
-                </p>
-                <p className="text-sm text-ink border-l-2 border-cobalt pl-3 py-1">
-                  {service.outcome}
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors min-h-[44px]"
-                  >
-                    Explore {service.shortTitle}
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-zinc-900/10 pt-6 lg:pt-0 lg:pl-10 space-y-4">
-                <h3 className="text-xs font-medium text-inkMuted">
-                  Key deliverables
-                </h3>
-                <ul className="space-y-3">
-                  {service.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-ink"
-                    >
-                      <Check className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <div className="bg-white text-ink">
+      {/* SPLIT 50/50 EDITORIAL COVER */}
+      <section className="py-12 sm:py-16 border-b border-zinc-200/80 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
+              Engineering and product capabilities built for production.
+            </h1>
+            <p className="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
+              Four focused disciplines where architecture, interface design, and
+              business outcomes meet.
+            </p>
+            <div className="flex overflow-x-auto no-scrollbar gap-2.5 pt-2 max-w-full">
+              {servicesData.map((s) => (
+                <a
+                  key={s.slug}
+                  href={`#${s.slug}`}
+                  className="shrink-0 px-4 py-2.5 rounded-lg border border-zinc-200 bg-paper/70 hover:border-cobalt hover:text-cobalt text-xs font-medium text-ink transition-colors"
+                >
+                  {s.shortTitle}
+                </a>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-zinc-200 shadow-sm">
+              <Image
+                src="/images/cover-services.jpg"
+                alt="Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ELEVATED 2x2 SERVICE CARDS (HORIZONTAL SNAP RAIL ON MOBILE) */}
+      <section className="py-12 sm:py-20 bg-paper/40 border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-6 max-w-full pb-2 lg:pb-0">
+            {servicesData.map((service) => (
+              <article
+                id={service.slug}
+                key={service.slug}
+                className="min-w-[86%] sm:min-w-[68%] lg:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col scroll-mt-24"
+              >
+                <div className="h-44 sm:h-48 w-full border-b border-zinc-200/80 bg-paper">
+                  <ServiceVisual slug={service.slug} />
+                </div>
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                  <div className="space-y-4">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
+                      {service.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
+                      {service.summary}
+                    </p>
+                    <p className="text-sm text-ink border-l-2 border-cobalt pl-3 py-1 bg-paper/60 rounded-r">
+                      {service.outcome}
+                    </p>
+                    <ul className="space-y-2.5 pt-2">
+                      {service.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-ink"
+                        >
+                          <Check className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-zinc-200/70">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors min-h-[44px]"
+                    >
+                      Explore {service.shortTitle}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </div>

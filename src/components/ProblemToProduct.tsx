@@ -142,8 +142,8 @@ export function ProblemToProduct() {
   const activeStage = stages[activeIndex];
 
   return (
-    <div className="border-t border-b border-zinc-900/15">
-      <div className="py-5 border-b border-zinc-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden">
+      <div className="px-5 sm:px-8 py-4 border-b border-zinc-200/80 bg-paper/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div
           className="flex items-center gap-6"
           role="tablist"
@@ -197,7 +197,7 @@ export function ProblemToProduct() {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-zinc-900/10 divide-y sm:divide-y-0 sm:divide-x divide-zinc-900/10">
+      <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 border-b border-zinc-200/80 divide-x divide-zinc-200/80 max-w-full">
         {stages.map((stage, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -205,13 +205,13 @@ export function ProblemToProduct() {
               key={stage.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`py-5 px-4 text-left transition-colors ${
+              className={`shrink-0 min-w-[130px] sm:min-w-0 py-4 sm:py-5 px-5 text-left transition-colors ${
                 isActive
                   ? "bg-white border-b-2 border-b-cobalt"
-                  : "bg-paper hover:bg-white/60"
+                  : "bg-paper/40 hover:bg-paper"
               }`}
             >
-              <span className="font-serif text-xl sm:text-2xl text-ink block">
+              <span className="font-serif text-lg sm:text-2xl text-ink block">
                 {stage.label}
               </span>
             </button>
@@ -219,7 +219,7 @@ export function ProblemToProduct() {
         })}
       </div>
 
-      <div className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-6 space-y-4">
           <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
             {activeStage.deliverable}

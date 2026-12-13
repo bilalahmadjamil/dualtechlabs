@@ -40,13 +40,6 @@ export const metadata: Metadata = {
   },
   description:
     "DualTech Labs builds proprietary software products and partners with ambitious businesses to architect, design, and engineer theirs.",
-  icons: {
-    icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
 };
 
 export default function RootLayout({
@@ -59,7 +52,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${grotesque.variable} ${newsreader.variable} ${mono.variable}`}
     >
-      <body className="bg-paper text-ink font-sans antialiased selection:bg-cobalt selection:text-paper min-h-screen flex flex-col">
+      <body className="bg-white text-ink font-sans antialiased selection:bg-cobalt selection:text-paper min-h-screen flex flex-col">
         <div id="page-shell" className="min-h-screen flex flex-col">
           <a
             href="#main-content"

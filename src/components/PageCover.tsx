@@ -25,7 +25,7 @@ export function PageCover({
   children,
 }: PageCoverProps) {
   return (
-    <section className="relative overflow-hidden border-b border-zinc-900/10 py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-zinc-900/10 py-12 sm:py-20">
       <Image
         src={imageSrc}
         alt={imageAlt}
@@ -35,7 +35,7 @@ export function PageCover({
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-[#F8F7F4]/[0.90] lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F8F7F4] lg:via-[#F8F7F4]/90 lg:via-50% lg:to-transparent"
+        className="absolute inset-0 bg-white/[0.90] lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:via-50% lg:to-transparent"
         aria-hidden="true"
       />
 

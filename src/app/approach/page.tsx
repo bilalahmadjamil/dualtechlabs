@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PageCover } from "@/components/PageCover";
+import { ApproachCadenceVisual } from "@/components/PageVisuals";
 
 export const metadata: Metadata = {
   title: "Our Approach",
@@ -38,46 +38,63 @@ const phases = [
 
 export default function ApproachPage() {
   return (
-    <div className="bg-paper text-ink">
-      <PageCover
-        imageSrc="/images/studio-craft.jpg"
-        imageAlt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
-        title="Disciplined engineering, transparent cadence."
-        subtitle="Great software is the result of clear architectural decisions made early, tight feedback loops, and zero tolerance for unnecessary complexity."
-        imagePosition="object-center"
-      />
-
-      <section className="bg-white border-b border-zinc-900/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
-          {phases.map((item) => (
-            <div
-              key={item.title}
-              className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline"
-            >
-              <div className="md:col-span-3">
-                <p className="text-xs font-medium text-cobalt">
-                  {item.timeline}
-                </p>
-              </div>
-              <h2 className="md:col-span-4 font-serif text-2xl sm:text-3xl font-normal text-ink">
-                {item.title}
-              </h2>
-              <p className="md:col-span-5 text-sm sm:text-base text-inkMuted leading-relaxed">
-                {item.summary}
-              </p>
-            </div>
-          ))}
+    <div className="bg-white text-ink">
+      {/* DISTINCT DEEP OBSIDIAN EDITORIAL COVER */}
+      <section className="py-12 sm:py-20 bg-obsidian text-paper border-b border-slateBorder">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-paper leading-[1.08]">
+              Disciplined engineering, transparent cadence.
+            </h1>
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
+              Great software is the result of clear architectural decisions made
+              early, tight feedback loops, and zero tolerance for unnecessary
+              complexity.
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <ApproachCadenceVisual />
+          </div>
         </div>
       </section>
 
-      <section className="py-20 bg-paper text-center">
+      {/* 4 ELEVATED PHASE CARDS (HORIZONTAL SNAP RAIL ON MOBILE, 4-COL ON DESKTOP) */}
+      <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 max-w-full pb-2 lg:pb-0">
+            {phases.map((item) => (
+              <article
+                key={item.title}
+                className="min-w-[82%] sm:min-w-[58%] lg:min-w-0 snap-start rounded-xl p-6 card-elevated flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3">
+                    <span className="text-xs font-medium text-cobalt">
+                      {item.timeline}
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-cobalt" aria-hidden="true" />
+                  </div>
+                  <h2 className="font-serif text-2xl font-normal text-ink leading-snug">
+                    {item.title}
+                  </h2>
+                  <p className="text-sm text-inkMuted leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20 bg-paper/40 text-center">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink mb-6">
             Ready to scope your next release?
           </h2>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium shadow-sm transition-colors"
           >
             Start a conversation
             <ArrowUpRight className="w-4 h-4" />
