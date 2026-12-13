@@ -17,18 +17,15 @@ export default function ContactPage() {
 
   return (
     <div className="bg-paper text-ink">
-      <section className="architectural-grid border-b border-zinc-900/10 py-16 sm:py-24">
+      <section className="border-b border-zinc-900/10 py-16 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
-            Contact · Local Prototype Preview
-          </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-ink mt-3 mb-4 leading-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-ink mb-4 leading-tight">
             Start a project conversation.
           </h1>
           <p className="text-lg text-inkMuted leading-relaxed">
             Share your product goals or technical challenge. Note: this form is
-            currently a local preview until your preferred email/CRM endpoint is
-            connected.
+            currently a local preview until your preferred email or CRM endpoint
+            is connected.
           </p>
         </div>
       </section>
@@ -39,12 +36,12 @@ export default function ContactPage() {
             <div className="rounded-xl border border-cobalt/30 bg-paper p-8 text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-cobalt mx-auto" />
               <h2 className="font-serif text-2xl font-normal text-ink">
-                Local Preview Recorded
+                Local preview recorded
               </h2>
               <p className="text-sm text-inkMuted max-w-md mx-auto">
                 Thank you, {name || "there"}. Your brief for{" "}
                 <span className="font-medium text-ink">{scope}</span> was
-                validated locally—no external email has been sent yet.
+                validated locally, and no external email has been sent yet.
               </p>
               <button
                 type="button"
@@ -68,9 +65,9 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block font-mono text-xs uppercase text-inkMuted mb-2"
+                    className="block text-xs font-medium text-inkMuted mb-2"
                   >
-                    Your Name
+                    Your name
                   </label>
                   <input
                     id="name"
@@ -85,9 +82,9 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block font-mono text-xs uppercase text-inkMuted mb-2"
+                    className="block text-xs font-medium text-inkMuted mb-2"
                   >
-                    Work Email
+                    Work email
                   </label>
                   <input
                     id="email"
@@ -104,9 +101,9 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="scope"
-                  className="block font-mono text-xs uppercase text-inkMuted mb-2"
+                  className="block text-xs font-medium text-inkMuted mb-2"
                 >
-                  Primary Focus
+                  Primary focus
                 </label>
                 <select
                   id="scope"
@@ -125,9 +122,9 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block font-mono text-xs uppercase text-inkMuted mb-2"
+                  className="block text-xs font-medium text-inkMuted mb-2"
                 >
-                  Project Context
+                  Project context
                 </label>
                 <textarea
                   id="message"
@@ -144,7 +141,7 @@ export default function ContactPage() {
                 type="submit"
                 className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
               >
-                Preview Project Brief
+                Preview project brief
                 <Send className="w-4 h-4" />
               </button>
             </form>
