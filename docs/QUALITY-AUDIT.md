@@ -91,7 +91,7 @@
 ## 5. CI, E2E, Staging & Accessibility Verification (Strictly Factual)
 
 ### CI
-- **Remote CI Configured:** `.github/workflows/ci.yml` (`npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`). Remote GitHub Actions execution is **pending push to GitHub**.
+- **Remote CI Verified:** `.github/workflows/ci.yml` (`npm ci`, `npm run lint`, `npm run build`, `npx tsc --noEmit`) — **PASSED** on `ubuntu-latest` for commit `68f7d7f` (Run `49144858563`, after catching and fixing a Linux case-sensitivity issue for `Footer.tsx` & `Navbar.tsx` that failed Run `49144421792`).
 - **Local Verification Results (Windows PowerShell 5.1, Node `v24.20.0`):**
   - `npm run lint`: **PASSED** (`0` warnings, `0` errors).
   - `npx tsc --noEmit`: **PASSED** (`0` errors).

@@ -33,7 +33,18 @@ page.on("response", (res) => {
 await page.goto(BASE_URL, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 
-// 0. Desktop Hero CTA Clickability (Left "Explore services" & Right "Start a conversation")
+// 0. Desktop Hero Hover Expansion & Dual-Layer CTA Clickability
+const heroSlider = page.getByRole("slider", { name: "Explore DualTech Labs two mandates" });
+await page.mouse.move(250, 350);
+await page.waitForTimeout(150);
+const leftHoverVal = Number(await heroSlider.getAttribute("aria-valuenow"));
+await page.mouse.move(1190, 350);
+await page.waitForTimeout(150);
+const rightHoverVal = Number(await heroSlider.getAttribute("aria-valuenow"));
+await page.mouse.move(720, 50);
+await page.waitForTimeout(150);
+const heroHoverOk = leftHoverVal > 50 && rightHoverVal < 50;
+
 await page.getByRole("link", { name: "Explore services" }).first().click();
 await page.waitForURL("**/services");
 const leftHeroNavOk = page.url().endsWith("/services");
@@ -45,9 +56,9 @@ await page.goto(BASE_URL, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 record(
   "E2E-00",
-  "Desktop Hero Dual-Layer CTA Clickability (Explore services & Start a conversation)",
-  leftHeroNavOk && rightHeroNavOk ? "PASSED" : "FAILED",
-  `leftHeroNav=${leftHeroNavOk}, rightHeroNav=${rightHeroNavOk}`
+  "Desktop Hero Hover Expansion & Dual-Layer CTA Clickability",
+  heroHoverOk && leftHeroNavOk && rightHeroNavOk ? "PASSED" : "FAILED",
+  `leftHoverVal=${leftHoverVal}, rightHoverVal=${rightHoverVal}, leftHeroNav=${leftHeroNavOk}, rightHeroNav=${rightHeroNavOk}`
 );
 
 // 1. Approved Palette check (#FFFFFF canvas, #18181B ink, #B83A1E accent)

@@ -37,7 +37,8 @@ export function InteractiveHero() {
     if (prefersReduced || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    updateSplit(pct);
+    // Expand the hovered side: hovering left (<50%) pushes divider right (>50%)
+    updateSplit(100 - pct);
   }
 
   function handlePointerLeave() {
