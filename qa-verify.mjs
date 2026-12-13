@@ -159,6 +159,8 @@ for (const vp of viewports) {
     fullPage: false,
   });
   if (vp.fullAlias) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(100);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, vp.fullAlias),
       fullPage: true,
@@ -257,7 +259,23 @@ record(
   `contactRecorded=${contactRecorded}, contactReset=${contactReset}`
 );
 
-// 9. Console & network errors
+// 9. BlueprintExplorer Interactive Switching (/projects) & Service CTA Grammar (/services/ai-systems-automation)
+await page.setViewportSize({ width: 1280, height: 800 });
+await page.goto(`${BASE_URL}/projects`, { waitUntil: "networkidle" });
+await page.getByRole("tab", { name: /Multi-Tenant B2B SaaS Foundation/i }).click();
+const saasVisible = await page.getByText("PostgreSQL row-level tenant isolation").isVisible();
+await page.getByRole("tab", { name: /Deterministic AI Document Pipeline/i }).click();
+const aiPipeVisible = await page.getByText("Strict JSON-schema validation").isVisible();
+await page.goto(`${BASE_URL}/services/ai-systems-automation`, { waitUntil: "networkidle" });
+const grammarOk = await page.getByRole("link", { name: "Scope an AI & Automation project" }).isVisible();
+record(
+  "E2E-10",
+  "BlueprintExplorer Switching & Service Detail Copy/Grammar",
+  saasVisible && aiPipeVisible && grammarOk ? "PASSED" : "FAILED",
+  `saasVisible=${saasVisible}, aiPipeVisible=${aiPipeVisible}, grammarOk=${grammarOk}`
+);
+
+// 10. Console & network errors
 record(
   "E2E-09",
   "Zero Console Errors & Network Failures",

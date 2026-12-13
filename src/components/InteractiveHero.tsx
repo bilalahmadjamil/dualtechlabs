@@ -119,11 +119,11 @@ export function InteractiveHero() {
             alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
             fill
             priority
-            className="object-cover object-right -scale-x-100 opacity-75 pointer-events-none"
+            className="object-cover object-center opacity-80 pointer-events-none"
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-white via-white/95 via-45% to-transparent"
+            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-white via-white/95 via-40% to-transparent"
             aria-hidden="true"
           />
 
