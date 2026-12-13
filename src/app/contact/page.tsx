@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
+import { PageCover } from "@/components/PageCover";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -17,18 +18,13 @@ export default function ContactPage() {
 
   return (
     <div className="bg-paper text-ink">
-      <section className="border-b border-zinc-900/10 py-16 sm:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-ink mb-4 leading-tight">
-            Start a project conversation.
-          </h1>
-          <p className="text-lg text-inkMuted leading-relaxed">
-            Share your product goals or technical challenge. Note: this form is
-            currently a local preview until your preferred email or CRM endpoint
-            is connected.
-          </p>
-        </div>
-      </section>
+      <PageCover
+        imageSrc="/images/studio-craft.jpg"
+        imageAlt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
+        title="Start a project conversation."
+        subtitle="Share your product goals or technical challenge. Note: this form is currently a local preview until your preferred email or CRM endpoint is connected."
+        imagePosition="object-center"
+      />
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

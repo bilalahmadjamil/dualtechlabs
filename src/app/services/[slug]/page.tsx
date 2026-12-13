@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/data/services";
+import { PageCover } from "@/components/PageCover";
 
 export function generateStaticParams() {
   return servicesData.map((s) => ({ slug: s.slug }));
@@ -31,30 +32,22 @@ export default function ServiceDetailPage({
 
   return (
     <div className="bg-paper text-ink">
-      <section className="border-b border-zinc-900/10 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-inkMuted hover:text-ink mb-8 min-h-[44px]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            All services
-          </Link>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink mb-6 leading-[1.08]">
-            {service.title}
-          </h1>
-          <p className="text-lg text-inkMuted leading-relaxed max-w-3xl mb-8">
-            {service.summary}
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
-          >
-            Scope a {service.shortTitle} project
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
+      <PageCover
+        imageSrc="/images/cover-services.jpg"
+        imageAlt="Modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta"
+        title={service.title}
+        subtitle={service.summary}
+        backHref="/services"
+        backLabel="All services"
+      >
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper text-sm font-medium transition-colors"
+        >
+          Scope a {service.shortTitle} project
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      </PageCover>
 
       <section className="py-20 bg-white border-b border-zinc-900/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-900/10">

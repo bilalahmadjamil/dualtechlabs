@@ -4,57 +4,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { servicesData } from "@/data/services";
 import { ProblemToProduct } from "@/components/ProblemToProduct";
 import { Reveal } from "@/components/Reveal";
+import { InteractiveHero } from "@/components/InteractiveHero";
 
 export default function HomePage() {
   return (
     <div className="bg-paper text-ink">
-      {/* 1. HERO — CONCEPT A: EDITORIAL MONUMENT + FULL-BLEED TACTILE ANCHOR */}
-      <section className="border-b border-zinc-900/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24">
-          <div className="max-w-5xl">
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.75rem] font-normal tracking-[-0.03em] text-ink leading-[1.03] mb-8">
-              We build our own software products, and engineer{" "}
-              <span className="italic text-cobalt">
-                ambitious products for clients.
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-xl text-inkMuted leading-relaxed max-w-2xl mb-10">
-              DualTech Labs is a product engineering studio. We take complex
-              ideas from early discovery through architecture, interface design,
-              and production release.
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-14 sm:mb-16">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-lg bg-cobalt hover:bg-cobaltHover text-paper font-medium text-sm transition-colors"
-              >
-                Start a conversation
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-cobalt transition-colors min-h-[44px]"
-              >
-                Explore services
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative w-full aspect-[16/9] max-h-[560px] overflow-hidden border border-zinc-900/10 bg-paperAlt">
-            <Image
-              src="/images/hero-editorial.jpg"
-              alt="Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1280px) 100vw, 1280px"
-            />
-          </div>
-        </div>
-      </section>
+      {/* 1. REIMAGINED INTERACTIVE EDITORIAL HERO */}
+      <InteractiveHero />
 
       {/* 2. TWO MANDATES — CALM EDITORIAL SPLIT */}
       <section className="border-b border-zinc-900/10 bg-white">

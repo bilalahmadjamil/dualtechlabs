@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { PageCover } from "@/components/PageCover";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,19 +35,13 @@ const principles = [
 export default function AboutPage() {
   return (
     <div className="bg-paper text-ink">
-      <section className="border-b border-zinc-900/10 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink mb-6 leading-[1.08]">
-            A product engineering company built for clarity and execution.
-          </h1>
-          <p className="text-lg text-inkMuted leading-relaxed max-w-3xl">
-            DualTech Labs operates with two equal mandates: building
-            proprietary software and AI products, and helping ambitious
-            businesses build theirs. We combine the architectural rigor of a
-            product company with the flexibility of a specialized studio.
-          </p>
-        </div>
-      </section>
+      <PageCover
+        imageSrc="/images/studio-craft.jpg"
+        imageAlt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
+        title="A product engineering company built for clarity and execution."
+        subtitle="DualTech Labs operates with two equal mandates: building proprietary software and AI products, and helping ambitious businesses build theirs. We combine the architectural rigor of a product company with the flexibility of a specialized studio."
+        imagePosition="object-center"
+      />
 
       <section className="py-16 sm:py-20 bg-white border-b border-zinc-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

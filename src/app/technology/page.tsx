@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageCover } from "@/components/PageCover";
 
 export const metadata: Metadata = {
   title: "Technology",
@@ -28,18 +29,12 @@ const stackGroups = [
 export default function TechnologyPage() {
   return (
     <div className="bg-paper text-ink">
-      <section className="border-b border-zinc-900/10 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink mb-6 leading-[1.08]">
-            Boringly reliable where it counts. Modern where it matters.
-          </h1>
-          <p className="text-lg text-inkMuted leading-relaxed max-w-3xl">
-            We choose battle-tested technologies with strong ecosystems, type
-            safety, and long-term hiring availability so your product never
-            depends on obscure frameworks.
-          </p>
-        </div>
-      </section>
+      <PageCover
+        imageSrc="/images/cover-services.jpg"
+        imageAlt="Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta"
+        title="Boringly reliable where it counts. Modern where it matters."
+        subtitle="We choose battle-tested technologies with strong ecosystems, type safety, and long-term hiring availability so your product never depends on obscure frameworks."
+      />
 
       <section className="bg-white border-b border-zinc-900/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-900/10">
