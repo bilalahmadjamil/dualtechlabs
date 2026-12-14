@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: "Capabilities & Blueprints",
   description:
     "Proprietary lab initiatives and architectural blueprints engineered by DualTech Labs.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Capabilities & Blueprints | DUALTECH LABS",
+    description:
+      "Proprietary lab initiatives and architectural blueprints engineered by DualTech Labs.",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

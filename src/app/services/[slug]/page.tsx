@@ -19,6 +19,20 @@ export function generateMetadata({
   return {
     title: service.title,
     description: service.summary,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
+    openGraph: {
+      title: `${service.title} | DUALTECH LABS`,
+      description: service.summary,
+      url: `/services/${service.slug}`,
+      images: [
+        {
+          url: service.imageSrc,
+          alt: service.imageAlt,
+        },
+      ],
+    },
   };
 }
 

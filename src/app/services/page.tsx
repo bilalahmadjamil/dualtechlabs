@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Custom software engineering, AI systems and automation, product design and UX, and cloud platform architecture.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Services | DUALTECH LABS",
+    description:
+      "Custom software engineering, AI systems and automation, product design and UX, and cloud platform architecture.",
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {

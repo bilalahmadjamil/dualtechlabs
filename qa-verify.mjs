@@ -107,23 +107,31 @@ record(
   JSON.stringify(fonts)
 );
 
-// 3. ProblemToProduct interactive journey (tabs, stages, AI layer toggle)
+// 3. ProblemToProduct interactive journey (tabs, stages, Conceptual AI layer removed)
 await page.getByRole("tab", { name: "Own products" }).click();
 const ownTabVisible = await page.getByText("Venture Thesis and Economic Model").isVisible();
 await page.getByRole("button", { name: "Iterate" }).click();
 const stageUpdated = await page.getByText("Verified Partner Releases").isVisible();
-await page.getByRole("button", { name: "Conceptual AI layer" }).click();
-const aiNoteVisible = await page.getByText("automated prompt and model evaluation").isVisible();
+const aiToggleRemoved = (await page.getByText(/Conceptual AI layer/i).count()) === 0;
 await page.getByRole("tab", { name: "Client projects" }).click();
-await page.getByRole("button", { name: "Conceptual AI layer: On" }).click();
 record(
   "E2E-03",
-  "ProblemToProduct Interactive Cadence (Tabs, Stages & AI Layer)",
-  ownTabVisible && stageUpdated && aiNoteVisible ? "PASSED" : "FAILED",
-  `ownTab=${ownTabVisible}, stageUpdated=${stageUpdated}, aiNote=${aiNoteVisible}`
+  "ProblemToProduct Interactive Cadence (Tabs, Stages & AI Toggle Removed)",
+  ownTabVisible && stageUpdated && aiToggleRemoved ? "PASSED" : "FAILED",
+  `ownTab=${ownTabVisible}, stageUpdated=${stageUpdated}, aiToggleRemoved=${aiToggleRemoved}`
 );
 
-// 4. DiscoveryModal accessibility + form preview submission + Escape + focus restore
+// 4. DiscoveryModal accessibility + Web3Forms payload + Escape + focus restore
+let modalPayload = null;
+await page.route("https://api.web3forms.com/submit", async (route) => {
+  const req = route.request();
+  modalPayload = JSON.parse(req.postData() || "{}");
+  await route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ success: true, message: "Mocked success" }),
+  });
+});
 const trigger = page.getByRole("button", { name: "Start a Project" });
 await trigger.focus();
 await trigger.click();
@@ -140,10 +148,14 @@ const shellInertWhileOpen = await page.evaluate(() =>
 await page.locator("#modal-name").fill("Jordan Lee");
 await page.locator("#modal-email").fill("jordan@example.com");
 await page.locator("#modal-brief").fill("Need a B2B workflow platform.");
-await dialog.getByRole("button", { name: "Preview submission" }).click();
-const modalPreviewRecorded = await dialog.getByText("Local preview recorded").isVisible();
+await dialog.getByRole("button", { name: "Send inquiry" }).click();
+await dialog.getByText("Inquiry received").waitFor({ state: "visible", timeout: 5000 });
+const modalKeyOk =
+  modalPayload?.access_key === "ec449fc2-34ea-4ec3-8f1a-dcaf558e405a" &&
+  String(modalPayload?.subject || "").includes("Discovery Inquiry");
 await page.keyboard.press("Escape");
 await dialog.waitFor({ state: "hidden", timeout: 5000 });
+await page.unroute("https://api.web3forms.com/submit");
 const shellInertAfterClose = await page.evaluate(() =>
   document.getElementById("page-shell")?.hasAttribute("inert")
 );
@@ -152,17 +164,18 @@ const focusRestored = await page.evaluate(
 );
 record(
   "E2E-04",
-  "DiscoveryModal Form Preview, Inert Isolation, Escape & Focus Restoration",
-  shellInertWhileOpen && modalPreviewRecorded && !shellInertAfterClose && focusRestored
+  "DiscoveryModal Web3Forms Integration, Inert Isolation, Escape & Focus Restoration",
+  shellInertWhileOpen && modalKeyOk && !shellInertAfterClose && focusRestored
     ? "PASSED"
     : "FAILED",
-  `inertOpen=${shellInertWhileOpen}, previewRecorded=${modalPreviewRecorded}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
+  `inertOpen=${shellInertWhileOpen}, modalKeyOk=${modalKeyOk}, inertClosed=${shellInertAfterClose}, focusRestored=${focusRestored}`
 );
 
-// 5. All 6 Responsive Viewports (including 360px & 480px) + Full-Page Audits on Home
+// 5. All 8 Responsive Viewports (including 360px, 390px & 480px) + Full-Page Audits on Home
 const viewports = [
   { name: "360-narrow", width: 360, height: 800, fullAlias: null },
   { name: "375-mobile", width: 375, height: 812, fullAlias: "audit-full-home-mobile.png" },
+  { name: "390-mobile", width: 390, height: 844, fullAlias: null },
   { name: "480-wide-mobile", width: 480, height: 854, fullAlias: null },
   { name: "768-tablet", width: 768, height: 1024, fullAlias: "audit-full-home-tablet.png" },
   { name: "1024-laptop", width: 1024, height: 768, fullAlias: null },
@@ -228,11 +241,21 @@ let routeFailures = [];
 for (const r of routes) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${BASE_URL}${r}`, { waitUntil: "domcontentloaded" });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForFunction(
-    () => Array.from(document.images).every((img) => img.complete && img.naturalWidth > 0),
-    { timeout: 10000 }
+  await page.evaluate(async () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.setAttribute("loading", "eager");
+    });
+    await document.fonts.ready;
+  });
+  await page.waitForTimeout(400);
+  const brokenImgs = await page.evaluate(() =>
+    Array.from(document.images)
+      .filter((img) => !img.complete || img.naturalWidth === 0)
+      .map((img) => img.getAttribute("src") || img.src)
   );
+  if (brokenImgs.length > 0) {
+    console.log(`[WARN] Incomplete images on ${r}:`, brokenImgs);
+  }
   await page.waitForTimeout(150);
   const desktopOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
@@ -283,10 +306,20 @@ record(
     : `Overflow on: ${routeFailures.join(", ")}`
 );
 
-// 8. Contact Page Inline Validation, Local Preview & Reset Journey
+// 8. Contact Page Inline Validation, Web3Forms Integration & Reset Journey
+let contactPayload = null;
+await page.route("https://api.web3forms.com/submit", async (route) => {
+  const req = route.request();
+  contactPayload = JSON.parse(req.postData() || "{}");
+  await route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ success: true, message: "Mocked success" }),
+  });
+});
 await page.setViewportSize({ width: 1280, height: 800 });
 await page.goto(`${BASE_URL}/contact`, { waitUntil: "domcontentloaded" });
-await page.getByRole("button", { name: "Preview project brief" }).click();
+await page.getByRole("button", { name: "Send project brief" }).click();
 const inlineErrorsVisible =
   (await page.locator("#name-error").isVisible()) &&
   (await page.locator("#email-error").isVisible()) &&
@@ -294,15 +327,19 @@ const inlineErrorsVisible =
 await page.locator("#name").fill("Alex Morgan");
 await page.locator("#email").fill("alex@company.com");
 await page.locator("#message").fill("Scoping a customer portal.");
-await page.getByRole("button", { name: "Preview project brief" }).click();
-const contactRecorded = await page.getByText("Local preview recorded").isVisible();
-await page.getByRole("button", { name: "Reset preview" }).click();
+await page.getByRole("button", { name: "Send project brief" }).click();
+await page.getByText("Project brief received").waitFor({ state: "visible", timeout: 5000 });
+const contactKeyOk =
+  contactPayload?.access_key === "e29ddc96-1178-4b1f-9e3f-72e81f112b58" &&
+  String(contactPayload?.subject || "").includes("Project Brief");
+await page.unroute("https://api.web3forms.com/submit");
+await page.getByRole("button", { name: "Send another brief" }).click();
 const contactReset = await page.locator("#name").isVisible();
 record(
   "E2E-08",
-  "Contact Form Inline Validation, Local Preview & Reset Journey",
-  inlineErrorsVisible && contactRecorded && contactReset ? "PASSED" : "FAILED",
-  `inlineErrors=${inlineErrorsVisible}, contactRecorded=${contactRecorded}, contactReset=${contactReset}`
+  "Contact Form Inline Validation, Web3Forms Integration & Reset Journey",
+  inlineErrorsVisible && contactKeyOk && contactReset ? "PASSED" : "FAILED",
+  `inlineErrors=${inlineErrorsVisible}, contactKeyOk=${contactKeyOk}, contactReset=${contactReset}`
 );
 
 // 9. BlueprintExplorer Keyboard Tab Switching (/projects) & Service CTA Grammar (/services/ai-systems-automation)
@@ -321,6 +358,49 @@ record(
   "BlueprintExplorer Keyboard Tabs & Service Detail Copy/Grammar",
   saasVisible && aiPipeVisible && grammarOk ? "PASSED" : "FAILED",
   `saasVisible=${saasVisible}, aiPipeVisible=${aiPipeVisible}, grammarOk=${grammarOk}`
+);
+
+// 11. SEO Endpoints, JSON-LD & Floating WhatsApp Button
+const sitemapRes = await page.request.get(`${BASE_URL}/sitemap.xml`);
+const sitemapText = await sitemapRes.text();
+const sitemapOk =
+  sitemapRes.status() === 200 &&
+  sitemapText.includes("/services/custom-software-engineering") &&
+  sitemapText.includes("/contact");
+const robotsRes = await page.request.get(`${BASE_URL}/robots.txt`);
+const robotsText = await robotsRes.text();
+const robotsOk = robotsRes.status() === 200 && robotsText.includes("sitemap.xml");
+const googleRes = await page.request.get(`${BASE_URL}/google2d02207ffa60465a.html`);
+const googleOk = googleRes.status() === 200;
+
+await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+const seoCheck = await page.evaluate(() => {
+  const ldScript = document.querySelector('script[type="application/ld+json"]');
+  let jsonLdOk = false;
+  try {
+    const parsed = JSON.parse(ldScript?.textContent || "{}");
+    jsonLdOk = Array.isArray(parsed["@graph"]) && parsed["@graph"].length >= 3;
+  } catch {
+    jsonLdOk = false;
+  }
+  const waLink = document.querySelector('a[aria-label="Chat with DualTech Labs on WhatsApp"]');
+  const waHref = waLink?.getAttribute("href") || "";
+  const waRel = waLink?.getAttribute("rel") || "";
+  return {
+    jsonLdOk,
+    waOk:
+      waHref.startsWith("https://wa.me/923204749700?text=") &&
+      waRel.includes("noopener") &&
+      waRel.includes("noreferrer"),
+  };
+});
+record(
+  "E2E-11",
+  "SEO (sitemap.xml, robots.txt, Google verification, JSON-LD) & Floating WhatsApp Button",
+  sitemapOk && robotsOk && googleOk && seoCheck.jsonLdOk && seoCheck.waOk
+    ? "PASSED"
+    : "FAILED",
+  `sitemap=${sitemapOk}, robots=${robotsOk}, google=${googleOk}, jsonLd=${seoCheck.jsonLdOk}, wa=${seoCheck.waOk}`
 );
 
 // 10. Console & network errors

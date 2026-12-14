@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Our Approach",
   description:
     "How DualTech Labs turns ambiguous product problems into resilient, production-grade software.",
+  alternates: {
+    canonical: "/approach",
+  },
+  openGraph: {
+    title: "Our Approach | DUALTECH LABS",
+    description:
+      "How DualTech Labs turns ambiguous product problems into resilient, production-grade software.",
+    url: "/approach",
+  },
 };
 
 const phases = [

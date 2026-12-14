@@ -1,13 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { contactEmail, getMailtoUrl, getWhatsAppUrl } from "@/config/contact";
 
 export function Footer() {
   return (
     <footer className="bg-obsidian text-zinc-300 border-t border-slateBorder">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slateBorder">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <Logo variant="white" size={30} />
             <p className="text-sm text-zinc-300 max-w-sm leading-relaxed">
               Building proprietary software products and helping businesses
@@ -84,7 +85,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h3 className="text-xs font-medium text-zinc-400">
               Engage
             </h3>
@@ -98,6 +99,24 @@ export function Footer() {
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Start a Project
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={getMailtoUrl("Project Inquiry — DualTech Labs")}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {contactEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  WhatsApp
+                </a>
               </li>
             </ul>
           </div>

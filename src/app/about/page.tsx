@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "DualTech Labs is a product engineering studio built on senior core leadership and elastic, project-specific delivery teams.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About | DUALTECH LABS",
+    description:
+      "DualTech Labs is a product engineering studio built on senior core leadership and elastic, project-specific delivery teams.",
+    url: "/about",
+  },
 };
 
 const principles = [

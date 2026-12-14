@@ -11,7 +11,6 @@ interface Stage {
   summary: string;
   deliverable: string;
   specs: string[];
-  aiNote: string;
 }
 
 const stagesByTrack: Record<Track, Stage[]> = {
@@ -27,8 +26,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Fixed milestone schedule and acceptance criteria",
         "Client ownership of commissioned deliverables",
       ],
-      aiNote:
-        "Illustrative preview: automated workflow bottleneck and document-volume audit.",
     },
     {
       id: "architect",
@@ -41,8 +38,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Type-safe REST and RPC contracts",
         "Accessible editorial tokens and component library",
       ],
-      aiNote:
-        "Illustrative preview: schema-validated structured extraction and retrieval index design.",
     },
     {
       id: "build",
@@ -55,8 +50,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Live staging preview URL per pull request",
         "Security and Core Web Vitals regression gates",
       ],
-      aiNote:
-        "Illustrative preview: deterministic evaluation harness and latency guardrails.",
     },
     {
       id: "ship",
@@ -69,8 +62,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Full repository, infrastructure, and documentation transfer",
         "Optional ongoing engineering partnership",
       ],
-      aiNote:
-        "Illustrative preview: human-in-the-loop review queue and drift monitoring.",
     },
   ],
   proprietary: [
@@ -85,8 +76,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Independent brand identity under DualTech Labs",
         "Lean initial scope with zero feature bloat",
       ],
-      aiNote:
-        "Illustrative preview: signal synthesis across domain workflows and user interviews.",
     },
     {
       id: "architect",
@@ -99,8 +88,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Edge-first Next.js App Router architecture",
         "WCAG 2.1 AA design system",
       ],
-      aiNote:
-        "Illustrative preview: domain-specific copilot with strict citation grounding.",
     },
     {
       id: "build",
@@ -113,8 +100,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "Automated browser and API test suites",
         "Fast feedback loops with design partners",
       ],
-      aiNote:
-        "Illustrative preview: automated prompt and model evaluation on golden datasets.",
     },
     {
       id: "ship",
@@ -127,8 +112,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
         "CMS-gated public release when ready",
         "Battle-tested patterns fed back into client work",
       ],
-      aiNote:
-        "Illustrative preview: cost-routed inference and continuous accuracy monitoring.",
     },
   ],
 };
@@ -136,7 +119,6 @@ const stagesByTrack: Record<Track, Stage[]> = {
 export function ProblemToProduct() {
   const [track, setTrack] = useState<Track>("client");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [showAiLayer, setShowAiLayer] = useState(false);
   const clientTabRef = useRef<HTMLButtonElement>(null);
   const propTabRef = useRef<HTMLButtonElement>(null);
 
@@ -206,25 +188,6 @@ export function ProblemToProduct() {
             Own products
           </button>
         </div>
-
-        <button
-          type="button"
-          aria-pressed={showAiLayer}
-          onClick={() => setShowAiLayer(!showAiLayer)}
-          className={`inline-flex items-center gap-2 text-xs font-medium px-3.5 py-2 rounded-lg border transition-colors self-start sm:self-auto min-h-[40px] ${
-            showAiLayer
-              ? "bg-obsidian text-paper border-obsidian"
-              : "bg-white border-zinc-300 text-inkMuted hover:text-ink hover:border-zinc-400"
-          }`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              showAiLayer ? "bg-cobaltLight" : "bg-zinc-400"
-            }`}
-            aria-hidden="true"
-          />
-          {showAiLayer ? "Conceptual AI layer: On" : "Conceptual AI layer"}
-        </button>
       </div>
 
       {/* HORIZONTAL 4-STAGE ARCHITECTURAL RAIL */}
@@ -279,14 +242,6 @@ export function ProblemToProduct() {
           <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
             {activeStage.summary}
           </p>
-
-          {showAiLayer && (
-            <div className="rounded-lg bg-obsidian text-paper px-4 py-3.5 mt-4 border border-slateBorder">
-              <p className="text-xs sm:text-sm leading-relaxed">
-                {activeStage.aiNote}
-              </p>
-            </div>
-          )}
         </div>
 
         <div className="lg:col-span-6 lg:border-l border-zinc-200 lg:pl-10 space-y-3">

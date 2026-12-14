@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: "Technology",
   description:
     "Our verified engineering stack, performance standards, and architectural principles.",
+  alternates: {
+    canonical: "/technology",
+  },
+  openGraph: {
+    title: "Technology | DUALTECH LABS",
+    description:
+      "Our verified engineering stack, performance standards, and architectural principles.",
+    url: "/technology",
+  },
 };
 
 const standards = [
