@@ -227,7 +227,12 @@ const routes = [
 let routeFailures = [];
 for (const r of routes) {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(`${BASE_URL}${r}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE_URL}${r}`, { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(
+    () => Array.from(document.images).every((img) => img.complete && img.naturalWidth > 0),
+    { timeout: 10000 }
+  );
   await page.waitForTimeout(150);
   const desktopOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
@@ -280,7 +285,7 @@ record(
 
 // 8. Contact Page Inline Validation, Local Preview & Reset Journey
 await page.setViewportSize({ width: 1280, height: 800 });
-await page.goto(`${BASE_URL}/contact`, { waitUntil: "networkidle" });
+await page.goto(`${BASE_URL}/contact`, { waitUntil: "domcontentloaded" });
 await page.getByRole("button", { name: "Preview project brief" }).click();
 const inlineErrorsVisible =
   (await page.locator("#name-error").isVisible()) &&
@@ -302,14 +307,14 @@ record(
 
 // 9. BlueprintExplorer Keyboard Tab Switching (/projects) & Service CTA Grammar (/services/ai-systems-automation)
 await page.setViewportSize({ width: 1280, height: 800 });
-await page.goto(`${BASE_URL}/projects`, { waitUntil: "networkidle" });
+await page.goto(`${BASE_URL}/projects`, { waitUntil: "domcontentloaded" });
 const firstTab = page.getByRole("tab", { name: /Internal Product R&D/i });
 await firstTab.focus();
 await page.keyboard.press("ArrowRight");
 const saasVisible = await page.getByText("PostgreSQL row-level tenant isolation").isVisible();
 await page.getByRole("tab", { name: /Deterministic AI Document Pipeline/i }).click();
 const aiPipeVisible = await page.getByText("Strict JSON-schema validation").isVisible();
-await page.goto(`${BASE_URL}/services/ai-systems-automation`, { waitUntil: "networkidle" });
+await page.goto(`${BASE_URL}/services/ai-systems-automation`, { waitUntil: "domcontentloaded" });
 const grammarOk = await page.getByRole("link", { name: "Scope an AI & Automation project" }).isVisible();
 record(
   "E2E-10",

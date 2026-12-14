@@ -47,21 +47,9 @@ export default function ContactPage() {
     <div className="bg-white text-ink">
       <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT STUDIO CONTEXT */}
-          <div className="lg:col-span-5 space-y-6">
-            <h1 className="font-serif text-4xl sm:text-5xl font-normal text-ink leading-[1.08]">
-              Start a project conversation.
-            </h1>
-            <p className="text-base text-inkMuted leading-relaxed">
-              Share your product goals or technical challenge. You will speak
-              directly with the engineering leadership who will scope and
-              architect your system.
-            </p>
-            <p className="text-xs text-inkMuted border-l-2 border-cobalt pl-3 py-1 bg-paper/70 rounded-r">
-              Note: this form is currently a local preview until your preferred
-              email or CRM endpoint is connected.
-            </p>
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-zinc-200 shadow-sm">
+          {/* LEFT STUDIO CONTEXT (IMAGE ABOVE COPY ON DESKTOP) */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="order-2 lg:order-1 relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-zinc-200 shadow-sm">
               <Image
                 src="/images/studio-craft.jpg"
                 alt="Sunlit limestone design table with anodized aluminum details and architectural sketches"
@@ -70,6 +58,20 @@ export default function ContactPage() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 42vw"
               />
+            </div>
+            <div className="order-1 lg:order-2 space-y-5">
+              <h1 className="font-serif text-4xl sm:text-5xl font-normal text-ink leading-[1.08]">
+                Start a project conversation.
+              </h1>
+              <p className="text-base text-inkMuted leading-relaxed">
+                Share your product goals or technical challenge. You will speak
+                directly with the engineering leadership who will scope and
+                architect your system.
+              </p>
+              <p className="text-xs text-inkMuted border-l-2 border-cobalt pl-3 py-1 bg-paper/70 rounded-r">
+                Note: this form is currently a local preview until your preferred
+                email or CRM endpoint is connected.
+              </p>
             </div>
           </div>
 

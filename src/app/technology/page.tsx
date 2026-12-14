@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
-import { TechnologyVisual } from "@/components/PageVisuals";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Technology",
   description:
     "Our verified engineering stack, performance standards, and architectural principles.",
 };
+
+const standards = [
+  {
+    title: "End-to-End Type Safety",
+    detail: "Shared TypeScript contracts from database schema to React UI.",
+  },
+  {
+    title: "Zero-Lock-In Ecosystem",
+    detail: "Mainstream tools with strong hiring pools and long-term support.",
+  },
+  {
+    title: "Automated CI & E2E",
+    detail: "Lint, typecheck, production build, and Playwright browser gates.",
+  },
+  {
+    title: "WCAG 2.1 AA Baseline",
+    detail: "Verified keyboard navigation, focus traps, and color contrast.",
+  },
+];
 
 const stackGroups = [
   {
@@ -53,23 +72,60 @@ const stackGroups = [
 export default function TechnologyPage() {
   return (
     <div className="bg-white text-ink">
-      {/* ARCHITECTURAL GRID EDITORIAL HEADER */}
-      <section className="py-14 sm:py-20 bg-white architectural-grid border-b border-zinc-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
+      {/* SPLIT ARCHITECTURAL COVER */}
+      <section className="py-12 sm:py-16 bg-white architectural-grid border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
               Boringly reliable where it counts. Modern where it matters.
             </h1>
-            <p className="text-base sm:text-lg text-inkMuted leading-relaxed">
+            <p className="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
               We choose battle-tested technologies with strong ecosystems, type
               safety, and long-term hiring availability so your product never
               depends on obscure frameworks.
             </p>
           </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-zinc-200 shadow-sm bg-paper">
+              <Image
+                src="/images/service-design.jpg"
+                alt="Warm cotton paper sheets with blind-debossed grid lines, anodized aluminum scale ruler, and terracotta form"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* EDITORIAL ARCHITECTURAL SPECIFICATION ROWS (ZERO PILL OVERLOAD) */}
+      {/* OBSIDIAN ENGINEERING STANDARDS STRIP */}
+      <section className="bg-obsidian architectural-grid-dark text-paper border-b border-slateBorder">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-0">
+          <div className="flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-0 lg:divide-x divide-slateBorder max-w-full">
+            {standards.map((std, idx) => (
+              <div
+                key={std.title}
+                className="min-w-[78%] sm:min-w-[46%] lg:min-w-0 snap-start border lg:border-0 border-slateBorder rounded-xl lg:rounded-none p-5 lg:py-8 lg:px-7 lg:first:pl-0 lg:last:pr-0 space-y-1.5"
+              >
+                <span className="font-serif italic text-sm text-cobaltLight block">
+                  0{idx + 1}
+                </span>
+                <h2 className="font-serif text-lg font-normal text-paper">
+                  {std.title}
+                </h2>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  {std.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PURE SWISS-EDITORIAL SPECIFICATION LEDGER */}
       <section className="py-12 sm:py-16 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-zinc-200">
           {stackGroups.map((group, idx) => (
@@ -77,11 +133,11 @@ export default function TechnologyPage() {
               key={group.category}
               className="py-10 sm:py-14 first:pt-2 last:pb-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
             >
-              <div className="lg:col-span-5 space-y-4">
-                <div className="rounded-lg overflow-hidden border border-zinc-200/80 bg-paper/70 p-3">
-                  <TechnologyVisual index={idx} />
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink pt-1">
+              <div className="lg:col-span-5 space-y-3">
+                <span className="font-serif italic text-xl text-cobalt block">
+                  0{idx + 1}
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
                   {group.category}
                 </h2>
                 <p className="text-sm sm:text-base text-inkMuted leading-relaxed">

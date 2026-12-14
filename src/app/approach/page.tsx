@@ -57,27 +57,23 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      {/* 4 ELEVATED PHASE CARDS (HORIZONTAL SNAP RAIL ON MOBILE, 4-COL ON DESKTOP) */}
+      {/* 4-COLUMN ARCHITECTURAL HAIRLINE TIMELINE ON DESKTOP, HORIZONTAL SNAP RAIL ON MOBILE */}
       <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="hidden lg:grid grid-cols-4 gap-5 mb-4 px-6" aria-hidden="true">
-            <div className="h-0.5 bg-cobalt/80 rounded-full" />
-            <div className="h-0.5 bg-zinc-200 rounded-full" />
-            <div className="h-0.5 bg-zinc-200 rounded-full" />
-            <div className="h-0.5 bg-cobalt/80 rounded-full" />
-          </div>
-          <div className="flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 max-w-full pb-2 lg:pb-0">
-            {phases.map((item) => (
+          <div className="flex lg:grid lg:grid-cols-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-0 lg:divide-x divide-zinc-200 max-w-full pb-2 lg:pb-0">
+            {phases.map((item, idx) => (
               <article
                 key={item.title}
-                className="min-w-[82%] sm:min-w-[58%] lg:min-w-0 snap-start rounded-xl p-6 card-elevated flex flex-col justify-between gap-5"
+                className="min-w-[82%] sm:min-w-[58%] lg:min-w-0 snap-start border lg:border-0 border-zinc-200/90 rounded-xl lg:rounded-none p-6 lg:px-8 lg:first:pl-0 lg:last:pr-0 lg:py-2 bg-white flex flex-col justify-between gap-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-zinc-200/80 pb-3">
-                    <span className="text-xs font-medium text-cobalt">
+                    <span className="font-serif italic text-base text-cobalt">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-xs font-medium text-inkMuted">
                       {item.timeline}
                     </span>
-                    <span className="w-2 h-2 rounded-full bg-cobalt" aria-hidden="true" />
                   </div>
                   <h2 className="font-serif text-2xl font-normal text-ink leading-snug">
                     {item.title}

@@ -155,10 +155,11 @@ export function ProblemToProduct() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden">
-      <div className="px-5 sm:px-8 py-4 border-b border-zinc-200/80 bg-paper/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="border-t border-b border-zinc-200 bg-white">
+      {/* TOP CONTROL BAR */}
+      <div className="px-5 sm:px-8 py-4 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-paper/40">
         <div
-          className="flex items-center gap-6"
+          className="flex items-center gap-7"
           role="tablist"
           aria-label="Engineering track"
         >
@@ -175,7 +176,7 @@ export function ProblemToProduct() {
               setActiveIndex(0);
             }}
             onKeyDown={handleTrackKeyDown}
-            className={`text-sm pb-1 transition-colors border-b-2 ${
+            className={`text-sm pb-1 transition-colors border-b-2 min-h-[40px] ${
               track === "client"
                 ? "border-cobalt text-ink font-medium"
                 : "border-transparent text-inkMuted hover:text-ink"
@@ -196,7 +197,7 @@ export function ProblemToProduct() {
               setActiveIndex(0);
             }}
             onKeyDown={handleTrackKeyDown}
-            className={`text-sm pb-1 transition-colors border-b-2 ${
+            className={`text-sm pb-1 transition-colors border-b-2 min-h-[40px] ${
               track === "proprietary"
                 ? "border-cobalt text-ink font-medium"
                 : "border-transparent text-inkMuted hover:text-ink"
@@ -210,17 +211,24 @@ export function ProblemToProduct() {
           type="button"
           aria-pressed={showAiLayer}
           onClick={() => setShowAiLayer(!showAiLayer)}
-          className={`text-xs font-medium px-3.5 py-2 border transition-colors self-start sm:self-auto ${
+          className={`inline-flex items-center gap-2 text-xs font-medium px-3.5 py-2 rounded-lg border transition-colors self-start sm:self-auto min-h-[40px] ${
             showAiLayer
               ? "bg-obsidian text-paper border-obsidian"
-              : "bg-white border-zinc-300 text-inkMuted hover:text-ink"
+              : "bg-white border-zinc-300 text-inkMuted hover:text-ink hover:border-zinc-400"
           }`}
         >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              showAiLayer ? "bg-cobaltLight" : "bg-zinc-400"
+            }`}
+            aria-hidden="true"
+          />
           {showAiLayer ? "Conceptual AI layer: On" : "Conceptual AI layer"}
         </button>
       </div>
 
-      <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 border-b border-zinc-200/80 divide-x divide-zinc-200/80 max-w-full">
+      {/* HORIZONTAL 4-STAGE ARCHITECTURAL RAIL */}
+      <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 border-b border-zinc-200 divide-x divide-zinc-200 max-w-full">
         {stages.map((stage, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -228,54 +236,68 @@ export function ProblemToProduct() {
               key={stage.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`shrink-0 min-w-[130px] sm:min-w-0 py-4 sm:py-5 px-5 text-left transition-colors ${
+              className={`shrink-0 min-w-[140px] sm:min-w-0 py-4 sm:py-5 px-5 sm:px-6 text-left transition-colors relative ${
                 isActive
-                  ? "bg-white border-b-2 border-b-cobalt"
-                  : "bg-paper/40 hover:bg-paper"
+                  ? "bg-white"
+                  : "bg-paper/45 hover:bg-paper/80"
               }`}
             >
+              <span
+                className={`font-serif italic text-xs block mb-1 ${
+                  isActive ? "text-cobalt" : "text-inkMuted"
+                }`}
+              >
+                0{idx + 1}
+              </span>
               <span className="font-serif text-lg sm:text-2xl text-ink block">
                 {stage.label}
               </span>
+              {isActive && (
+                <span
+                  className="absolute bottom-0 inset-x-0 h-0.5 bg-cobalt"
+                  aria-hidden="true"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
+      {/* ASYMMETRIC EDITORIAL STAGE CONTENT */}
       <div
         id="cadence-tabpanel"
         role="tabpanel"
         aria-labelledby={
           track === "client" ? "cadence-tab-client" : "cadence-tab-proprietary"
         }
-        className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        className="px-5 py-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
       >
         <div className="lg:col-span-6 space-y-4">
-          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
+          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink leading-snug">
             {activeStage.deliverable}
           </h3>
-          <p className="text-base text-inkMuted leading-relaxed">
+          <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
             {activeStage.summary}
           </p>
 
           {showAiLayer && (
-            <div className="border-l-2 border-cobalt pl-4 py-1 mt-4">
-              <p className="text-sm text-ink leading-relaxed">
+            <div className="rounded-lg bg-obsidian text-paper px-4 py-3.5 mt-4 border border-slateBorder">
+              <p className="text-xs sm:text-sm leading-relaxed">
                 {activeStage.aiNote}
               </p>
             </div>
           )}
         </div>
 
-        <div className="lg:col-span-6 lg:border-l border-zinc-900/10 lg:pl-10 space-y-4">
+        <div className="lg:col-span-6 lg:border-l border-zinc-200 lg:pl-10 space-y-3">
           <p className="text-xs font-medium text-inkMuted">
             Illustrative deliverables
           </p>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-zinc-200/80 border-t border-b border-zinc-200/80">
             {activeStage.specs.map((spec) => (
               <li
                 key={spec}
-                className="flex items-start gap-2.5 text-sm text-ink"
+                className="py-3 flex items-start gap-2.5 text-sm text-ink"
               >
                 <Check className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
                 <span>{spec}</span>

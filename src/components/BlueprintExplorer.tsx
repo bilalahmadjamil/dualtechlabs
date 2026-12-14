@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { Check } from "lucide-react";
-import { BlueprintVisual } from "./PageVisuals";
 
 interface BlueprintItem {
   id: string;
   status: string;
   title: string;
+  imageSrc: string;
+  imageAlt: string;
+  specCaption: string;
   problem: string;
   decisions: string[];
   verification: string;
@@ -18,6 +21,9 @@ const blueprints: BlueprintItem[] = [
     id: "internal-rd",
     status: "CMS-gated release · Owned IP",
     title: "Internal Product R&D",
+    imageSrc: "/images/hero-editorial.jpg",
+    imageAlt: "Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine",
+    specCaption: "Next.js Core · Auth & Telemetry · Database-Gated Release",
     problem:
       "DualTech Labs actively builds and operates its own software ventures. Rather than publishing premature marketing pages, our public product catalog stays database-gated until a venture reaches production release.",
     decisions: [
@@ -32,6 +38,9 @@ const blueprints: BlueprintItem[] = [
     id: "multi-tenant-saas",
     status: "Illustrative pattern · Hybrid / Client IP",
     title: "Multi-Tenant B2B SaaS Foundation",
+    imageSrc: "/images/cover-services.jpg",
+    imageAlt: "Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta",
+    specCaption: "PostgreSQL Row Isolation · Typed APIs · RBAC & Audit Logs",
     problem:
       "B2B platforms routinely fail enterprise security reviews when tenant isolation, audit logging, and role-based permissions are bolted on after initial launch.",
     decisions: [
@@ -46,6 +55,9 @@ const blueprints: BlueprintItem[] = [
     id: "deterministic-ai",
     status: "Illustrative pattern · Hybrid / Client IP",
     title: "Deterministic AI Document Pipeline",
+    imageSrc: "/images/service-ai.jpg",
+    imageAlt: "Smoked-glass prism and matte basalt cylinder on travertine casting geometric shadows toward an oxidized terracotta marker",
+    specCaption: "Vector Retrieval · JSON Schema Guardrails · Evaluation Harness",
     problem:
       "Unconstrained LLM workflows break downstream operations when outputs drift, omit source citations, or exceed latency and token cost budgets.",
     decisions: [
@@ -126,9 +138,21 @@ export function BlueprintExplorer() {
         aria-labelledby={`blueprint-tab-${current.id}`}
         className="rounded-xl border border-zinc-200/90 bg-white shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
       >
-        <div className="lg:col-span-5 bg-paper border-b lg:border-b-0 lg:border-r border-zinc-200/80 p-6 flex items-center justify-center">
-          <div className="w-full max-w-md aspect-[360/150]">
-            <BlueprintVisual index={activeIdx} />
+        <div className="lg:col-span-5 bg-paper border-b lg:border-b-0 lg:border-r border-zinc-200/80 flex flex-col justify-between">
+          <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 min-h-[220px] w-full">
+            <Image
+              key={current.id}
+              src={current.imageSrc}
+              alt={current.imageAlt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+            />
+          </div>
+          <div className="px-5 py-3.5 border-t border-zinc-200/80 bg-white">
+            <p className="font-mono text-[11px] text-inkMuted">
+              {current.specCaption}
+            </p>
           </div>
         </div>
 

@@ -9,6 +9,8 @@ export interface ServiceDetail {
   shortTitle: string;
   ctaLabel: string;
   headerTheme: "light" | "obsidian";
+  imageSrc: string;
+  imageAlt: string;
   summary: string;
   outcome: string;
   problemHeadline: string;
@@ -27,6 +29,8 @@ export const servicesData: ServiceDetail[] = [
     shortTitle: "Software Engineering",
     ctaLabel: "Scope a Software Engineering project",
     headerTheme: "light",
+    imageSrc: "/images/cover-services.jpg",
+    imageAlt: "Four modular architectural blocks in basalt charcoal, travertine, and oxidized terracotta",
     summary:
       "Production-grade web applications, internal platforms, and customer-facing SaaS products architected for maintainability and speed.",
     outcome:
@@ -73,6 +77,8 @@ export const servicesData: ServiceDetail[] = [
     shortTitle: "AI & Automation",
     ctaLabel: "Scope an AI & Automation project",
     headerTheme: "obsidian",
+    imageSrc: "/images/service-ai.jpg",
+    imageAlt: "Smoked-glass prism and matte basalt cylinder on travertine casting geometric shadows toward an oxidized terracotta marker",
     summary:
       "Practical AI workflows, retrieval-augmented generation (RAG), and operational automation integrated directly into your business systems.",
     outcome:
@@ -119,6 +125,8 @@ export const servicesData: ServiceDetail[] = [
     shortTitle: "Product Design",
     ctaLabel: "Scope a Product Design project",
     headerTheme: "light",
+    imageSrc: "/images/service-design.jpg",
+    imageAlt: "Warm cotton paper sheets with blind-debossed grid lines, anodized aluminum scale ruler, and terracotta form",
     summary:
       "Information architecture, design systems, and high-clarity user interfaces that turn complex technical workflows into intuitive products.",
     outcome:
@@ -165,6 +173,8 @@ export const servicesData: ServiceDetail[] = [
     shortTitle: "Cloud Architecture",
     ctaLabel: "Scope a Cloud Architecture project",
     headerTheme: "obsidian",
+    imageSrc: "/images/hero-editorial.jpg",
+    imageAlt: "Interlocking basalt charcoal and oxidized terracotta monoliths on warm travertine",
     summary:
       "Secure, cost-aware cloud infrastructure, deployment pipelines, and performance engineering built for reliability under real load.",
     outcome:

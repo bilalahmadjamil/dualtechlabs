@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { getServiceBySlug, servicesData } from "@/data/services";
-import { ServiceVisual } from "@/components/PageVisuals";
 
 export function generateStaticParams() {
   return servicesData.map((s) => ({ slug: s.slug }));
@@ -83,13 +83,20 @@ export default function ServiceDetailPage({
 
           <div className="lg:col-span-5">
             <div
-              className={`rounded-xl overflow-hidden border shadow-sm aspect-[16/10] ${
+              className={`relative rounded-xl overflow-hidden border shadow-sm aspect-[16/10] ${
                 isObsidian
-                  ? "border-slateBorder bg-paper"
+                  ? "border-slateBorder bg-slateSurface"
                   : "border-zinc-200 bg-paper"
               }`}
             >
-              <ServiceVisual slug={service.slug} />
+              <Image
+                src={service.imageSrc}
+                alt={service.imageAlt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
             </div>
           </div>
         </div>

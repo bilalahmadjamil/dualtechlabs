@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { servicesData } from "@/data/services";
 import { ProblemToProduct } from "@/components/ProblemToProduct";
 import { Reveal } from "@/components/Reveal";
 import { InteractiveHero } from "@/components/InteractiveHero";
-import { MandateVisual, ServiceVisual } from "@/components/PageVisuals";
+import { HomeServicesShowcase } from "@/components/HomeServicesShowcase";
 
 export default function HomePage() {
   return (
@@ -13,62 +12,58 @@ export default function HomePage() {
       {/* 1. REIMAGINED INTERACTIVE EDITORIAL HERO */}
       <InteractiveHero />
 
-      {/* 2. TWO MANDATES — FULL-BLEED 50/50 ARCHITECTURAL SPREAD ALIGNED WITH HERO SPLIT */}
+      {/* 2. TWO MANDATES — PURE EDITORIAL 50/50 ARCHITECTURAL SPREAD (HORIZONTAL RAIL ON MOBILE) */}
       <section className="border-b border-zinc-200/80 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 md:gap-0 md:divide-x divide-zinc-200 max-w-full py-10 md:py-0">
-              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pl-0 md:pr-14 space-y-6 bg-white">
-                <div className="h-44 sm:h-48 w-full rounded-lg overflow-hidden border border-zinc-200/80 bg-paper">
-                  <MandateVisual variant="owned" />
-                </div>
-                <div className="space-y-3">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink leading-tight">
-                    Products we build and own.
-                  </h2>
-                  <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    We develop and operate our own software and AI ventures.
-                    Running products in production keeps our engineering
-                    decisions grounded in real operational ownership.
-                  </p>
-                  <p className="text-xs sm:text-sm text-inkMuted pt-1">
-                    Our public product catalog is database-driven and remains
-                    hidden until each venture reaches its published release.
-                  </p>
-                </div>
+            <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 md:gap-0 md:divide-x divide-zinc-200 max-w-full py-10 md:py-0">
+              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pl-0 md:pr-14 space-y-4 bg-white">
+                <span className="font-serif italic text-xl text-cobalt block">
+                  01
+                </span>
+                <h2 className="font-serif text-2xl sm:text-4xl font-normal text-ink leading-tight">
+                  Products we build and own.
+                </h2>
+                <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
+                  We develop and operate our own software and AI ventures.
+                  Running products in production keeps our engineering decisions
+                  grounded in real operational ownership.
+                </p>
+                <p className="text-xs sm:text-sm text-inkMuted pt-1">
+                  Our public product catalog is database-driven and remains
+                  hidden until each venture reaches its published release.
+                </p>
               </div>
 
-              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pr-0 md:pl-14 space-y-6 bg-white">
-                <div className="h-44 sm:h-48 w-full rounded-lg overflow-hidden border border-zinc-200/80 bg-paper">
-                  <MandateVisual variant="client" />
-                </div>
-                <div className="space-y-3">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-normal text-ink leading-tight">
-                    Systems we engineer for you.
-                  </h2>
-                  <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
-                    We partner with founders and growing businesses to design,
-                    architect, and ship custom software, AI workflows, and cloud
-                    platforms that your team can operate cleanly.
-                  </p>
-                  <p className="text-xs sm:text-sm text-inkMuted pt-1">
-                    Clients own their commissioned deliverables and agreed
-                    intellectual property, while reusable internal tooling is
-                    licensed transparently.
-                  </p>
-                </div>
+              <div className="min-w-[85%] sm:min-w-[70%] md:min-w-0 snap-start border md:border-0 border-zinc-200/90 rounded-xl md:rounded-none p-6 md:py-16 md:pr-0 md:pl-14 space-y-4 bg-white">
+                <span className="font-serif italic text-xl text-cobalt block">
+                  02
+                </span>
+                <h2 className="font-serif text-2xl sm:text-4xl font-normal text-ink leading-tight">
+                  Systems we engineer for you.
+                </h2>
+                <p className="text-sm sm:text-base text-inkMuted leading-relaxed">
+                  We partner with founders and growing businesses to design,
+                  architect, and ship custom software, AI workflows, and cloud
+                  platforms that your team can operate cleanly.
+                </p>
+                <p className="text-xs sm:text-sm text-inkMuted pt-1">
+                  Clients own their commissioned deliverables and agreed
+                  intellectual property, while reusable internal tooling is
+                  licensed transparently.
+                </p>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 3. CAPABILITIES — STICKY INTRO + ELEVATED 2x2 VISUAL CARDS (HORIZONTAL RAIL ON MOBILE) */}
-      <section className="py-12 sm:py-20 bg-paper/50 border-b border-zinc-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. CAPABILITIES — INTERACTIVE EDITORIAL INDEX + BESPOKE PHOTOGRAPHY */}
+      <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="max-w-xl space-y-2.5">
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight">
                   What we build
                 </h2>
@@ -76,49 +71,23 @@ export default function HomePage() {
                   Four focused disciplines where architecture, design, and
                   production engineering meet.
                 </p>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors min-h-[44px]"
-                >
-                  View all services
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
               </div>
-
-              <div className="lg:col-span-8 flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 max-w-full pb-2 lg:pb-0">
-                {servicesData.map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/services/${service.slug}`}
-                    className="group min-w-[82%] sm:min-w-[58%] lg:min-w-0 snap-start rounded-xl overflow-hidden card-elevated flex flex-col"
-                  >
-                    <div className="h-36 sm:h-40 w-full border-b border-zinc-200/80 bg-paper overflow-hidden">
-                      <ServiceVisual slug={service.slug} />
-                    </div>
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-                      <div className="space-y-2">
-                        <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink group-hover:text-cobalt transition-colors">
-                          {service.title}
-                        </h3>
-                        <p className="text-sm text-inkMuted leading-relaxed">
-                          {service.summary}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-cobalt">
-                        Explore discipline
-                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-cobalt hover:text-cobaltHover transition-colors min-h-[44px] shrink-0"
+              >
+                View all services
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </Reveal>
+
+          <HomeServicesShowcase />
         </div>
       </section>
 
       {/* 4. HOW WE WORK — INTERACTIVE DEMONSTRATION */}
-      <section className="py-12 sm:py-20 bg-white border-b border-zinc-200/80">
+      <section className="py-12 sm:py-20 bg-paper/40 border-b border-zinc-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl mb-10 space-y-3">
